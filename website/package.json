@@ -1,0 +1,15 @@
+{
+  "name": "native-a11y-website",
+  "private": true,
+  "description": "The docs site for eslint-plugin-native-a11y and native-a11y, built from the repo's READMEs and rule docs.",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-docs.mjs",
+    "dev": "npm run sync && vitepress dev",
+    "build": "npm run sync && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}

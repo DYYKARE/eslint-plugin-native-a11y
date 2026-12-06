@@ -49,6 +49,16 @@ Rules for [`native-a11y`](packages/native-a11y) check the rendered tree instead 
 
 Open a "False positive" issue with the smallest code that triggers it, the rule, and what you expected. A failing test case in a pull request is even better.
 
+## Docs
+
+The docs site, https://imssurya.github.io/eslint-plugin-native-a11y/, is built from the READMEs and the `docs/rules` folders, so edit those rather than `website/`. To preview it:
+
+```sh
+cd website
+npm install
+npm run dev
+```
+
 ## Pull requests
 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(has-accessible-name): support textComponents` or `fix(has-valid-aria-props): allow aria-valuetext=""`.
