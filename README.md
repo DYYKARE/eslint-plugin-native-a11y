@@ -141,7 +141,7 @@ It works with React Native Testing Library 14 and 13 and with react-test-rendere
 
 ## Contributing
 
-New rules, false-positive reports and fixes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are small and come with a test plan.
+New rules, false-positive reports and fixes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are small and come with a test plan: comment `/assign` on one to take it.
 
 ## Credits
 

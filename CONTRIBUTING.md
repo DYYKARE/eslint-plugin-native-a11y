@@ -2,6 +2,10 @@
 
 Thanks for helping make React Native apps accessible. Small pull requests are the best kind: one rule, one fix or one false positive at a time.
 
+## Pick an issue
+
+Issues labelled [`good first issue`](https://github.com/imssurya/eslint-plugin-native-a11y/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee) or [`help wanted`](https://github.com/imssurya/eslint-plugin-native-a11y/issues?q=is%3Aopen+label%3A%22help+wanted%22+no%3Aassignee) are ready to work on. Comment `/assign` on one and it's assigned to you, so two people don't build the same thing. If you can't finish it, comment `/unassign` so someone else can pick it up. For anything else, open an issue first and we'll agree on the approach.
+
 ## Set up
 
 ```sh

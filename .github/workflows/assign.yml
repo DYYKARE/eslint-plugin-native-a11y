@@ -1,0 +1,76 @@
+name: Assign
+
+# Comment `/assign` on an open issue labelled `good first issue` or `help wanted` to
+# take it, and `/unassign` to give it back. Other issues are left to a maintainer.
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+concurrency:
+  group: assign-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  assign:
+    if: >-
+      !github.event.issue.pull_request &&
+      github.event.issue.state == 'open' &&
+      github.event.comment.user.type != 'Bot' &&
+      (startsWith(github.event.comment.body, '/assign') || startsWith(github.event.comment.body, '/unassign'))
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const REPO_URL = 'https://github.com/imssurya/eslint-plugin-native-a11y';
+            const CLAIMABLE = ['good first issue', 'help wanted'];
+            const OPEN_GOOD_FIRST_ISSUES = REPO_URL + '/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee';
+
+            // The comment body is read here, never pasted into the workflow, so it can't inject anything.
+            const { issue, comment } = context.payload;
+            const command = comment.body.trim().split(/\s+/)[0].toLowerCase();
+            if (command !== '/assign' && command !== '/unassign') return;
+
+            if (!issue.labels.some((label) => CLAIMABLE.includes(label.name))) {
+              core.info(`#${issue.number} has no good first issue or help wanted label: left to a maintainer.`);
+              return;
+            }
+
+            const user = comment.user.login;
+            const target = { owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number };
+            const reply = (body) => github.rest.issues.createComment({ ...target, body });
+
+            // Read the assignees now rather than from the event, in case another claim landed first.
+            const { data: current } = await github.rest.issues.get(target);
+            const assignees = current.assignees.map((assignee) => assignee.login);
+
+            if (command === '/assign') {
+              if (assignees.includes(user)) return;
+              if (assignees.length > 0) {
+                const taken = assignees.map((login) => '@' + login).join(', ');
+                await reply(
+                  'This one is already assigned to ' + taken + '. Have a look at the other ' +
+                  '[`good first issue`s](' + OPEN_GOOD_FIRST_ISSUES + '), or ask here if it seems to have gone quiet.',
+                );
+                return;
+              }
+              const { data: updated } = await github.rest.issues.addAssignees({ ...target, assignees: [user] });
+              // GitHub skips, without an error, anyone it can't assign.
+              if (!updated.assignees.some((assignee) => assignee.login === user)) {
+                core.warning(`GitHub did not assign @${user} to #${issue.number}.`);
+                return;
+              }
+              await reply(
+                'Assigned to @' + user + '. Thanks! [CONTRIBUTING.md](' + REPO_URL + '/blob/main/CONTRIBUTING.md) ' +
+                'has the steps; ask here if anything is unclear.',
+              );
+              return;
+            }
+
+            if (!assignees.includes(user)) return;
+            await github.rest.issues.removeAssignees({ ...target, assignees: [user] });
+            await reply('Unassigned. Thanks for letting us know!');
