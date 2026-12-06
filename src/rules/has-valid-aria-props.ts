@@ -1,5 +1,5 @@
 import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListOption } from '../util/create-rule';
-import { ARIA_PROPS } from '../util/components';
+import { ARIA_PROPS, isHostComponent } from '../util/components';
 import { attributeName, elementName } from '../util/jsx';
 import { attributeValue } from '../util/static-value';
 
@@ -10,7 +10,10 @@ export default createRule('has-valid-aria-props', {
       description:
         'Enforce that `aria-*` props are ones React Native supports, with values of the right type.',
     },
-    schema: optionsSchema({ allow: STRING_LIST_SCHEMA }, { allowUnknown: false }),
+    schema: optionsSchema(
+      { allow: STRING_LIST_SCHEMA, touchables: STRING_LIST_SCHEMA },
+      { allowUnknown: false },
+    ),
     messages: {
       unsupported:
         '{{prop}} is not supported by React Native, so iOS and Android ignore it. Supported: aria-label, aria-labelledby, aria-hidden, aria-live, aria-modal, aria-busy, aria-checked, aria-disabled, aria-expanded, aria-selected and aria-value*.',
@@ -24,17 +27,21 @@ export default createRule('has-valid-aria-props', {
   },
   create(context) {
     const allowed = stringListOption(context.options, 'allow');
+    const touchables = stringListOption(context.options, 'touchables');
     return {
       JSXOpeningElement(node) {
+        const name = elementName(node);
         // Lower-case tags are DOM elements (react-native-web or plain React): jsx-a11y covers those.
-        if (/^[a-z]/.test(elementName(node))) return;
+        if (/^[a-z]/.test(name)) return;
+        // A custom component may take aria-* props for the web; only React Native's own drop them.
+        const isHost = isHostComponent(name, touchables);
         for (const attribute of node.attributes) {
           if (attribute.type !== 'JSXAttribute') continue;
           const prop = attributeName(attribute);
           if (!prop.startsWith('aria-') || allowed.includes(prop)) continue;
           const kind = ARIA_PROPS[prop];
           if (kind === undefined) {
-            context.report({ node: attribute, messageId: 'unsupported', data: { prop } });
+            if (isHost) context.report({ node: attribute, messageId: 'unsupported', data: { prop } });
             continue;
           }
           const value = attributeValue(attribute);

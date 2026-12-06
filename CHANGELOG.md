@@ -26,3 +26,4 @@ First release. A drop-in successor to eslint-plugin-react-native-a11y 3.5.1.
 - `has-valid-accessibility-ignores-invert-colors` reads imports from the syntax tree, so double quotes and multi-line imports work.
 - `has-valid-accessibility-descriptors` offers its edit as a suggestion instead of an autofix.
 - `has-valid-accessibility-descriptors` skips elements hidden from screen readers on both platforms.
+- `role` is only checked (and only makes an element interactive in `has-accessible-name`) on React Native's own components and configured touchables; a custom component's `role` prop can mean something else. Found by linting a production app.

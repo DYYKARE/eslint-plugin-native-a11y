@@ -1,4 +1,5 @@
-import { ACCESSIBILITY_ROLES, LEGACY_ACCESSIBILITY_ROLES, ROLES } from '../util/components';
+import { ACCESSIBILITY_ROLES, isHostComponent, LEGACY_ACCESSIBILITY_ROLES, ROLES } from '../util/components';
+import { stringListOption } from '../util/create-rule';
 import { createValidPropRule } from '../util/valid-prop-rule';
 
 export default createValidPropRule({
@@ -15,6 +16,8 @@ export default createValidPropRule({
       prop: 'role',
       values: ROLES,
       message: 'role must be one of defined values',
+      // A custom component's `role` may mean something else (`<OrderBadge role="buyer" />`).
+      appliesTo: (name, options) => isHostComponent(name, stringListOption(options, 'touchables')),
     },
   ],
 });

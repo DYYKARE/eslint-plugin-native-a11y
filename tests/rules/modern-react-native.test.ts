@@ -17,11 +17,19 @@ jsxTester.run('has-valid-accessibility-role: role prop and RN 0.88 roles', role,
     '<View accessibilityRole="grid" />',
     '<View accessibilityRole="pager" />',
     '<View role={dynamicRole} />',
+    // A custom component's own `role` prop (found in a real app: buyer or seller).
+    '<OrderStatusBadge status={status} role="buyer" />',
   ],
   invalid: [
     { code: '<View role="clickable" />', errors: [{ messageId: 'invalid1' }] },
     { code: '<View role="header" />', errors: [{ messageId: 'invalid1' }] },
     { code: '<View accessibilityRole="heading" />', errors: [{ messageId: 'invalid0' }] },
+    { code: '<Pressable role="buyer" />', errors: [{ messageId: 'invalid1' }] },
+    {
+      code: '<MyButton role="clickable" />',
+      options: [{ touchables: ['MyButton'] }],
+      errors: [{ messageId: 'invalid1' }],
+    },
   ],
 });
 

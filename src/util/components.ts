@@ -223,3 +223,33 @@ export const DEFAULT_CONTAINER_COMPONENTS: readonly string[] = [
 export function isNamelessComponent(name: string, extra: readonly string[]): boolean {
   return DEFAULT_NAMELESS_COMPONENTS.includes(name) || extra.includes(name) || /Icon$/.test(name);
 }
+
+/**
+ * React Native's own components, which pass `role` and `aria-*` to the screen reader.
+ * A custom component may use those prop names for something else (`role="buyer"`),
+ * or name itself from its own props (`<Chip role="checkbox" label="…" />`), so
+ * role-based checks only apply to these and to the configured touchables.
+ */
+export const HOST_COMPONENTS: readonly string[] = [
+  'View',
+  'Text',
+  'Image',
+  'ImageBackground',
+  'TextInput',
+  'ScrollView',
+  'FlatList',
+  'SectionList',
+  'Switch',
+  'ActivityIndicator',
+  'KeyboardAvoidingView',
+  'SafeAreaView',
+  'Animated.View',
+  'Animated.Text',
+  'Animated.Image',
+  'Animated.ScrollView',
+  ...DEFAULT_TOUCHABLES,
+];
+
+export function isHostComponent(name: string, extraTouchables: readonly string[]): boolean {
+  return HOST_COMPONENTS.includes(name) || extraTouchables.includes(name);
+}

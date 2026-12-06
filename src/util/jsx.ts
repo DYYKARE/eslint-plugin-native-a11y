@@ -68,3 +68,7 @@ export function hasSpreadProps(attributes: readonly JsxAttributeItem[]): boolean
 export function isJsxElement(node: { readonly type: string }): node is JSX.JSXElement {
   return node.type === 'JSXElement';
 }
+
+export function isJsxOpeningElement(node: { readonly type: string }): node is JSX.JSXOpeningElement {
+  return node.type === 'JSXOpeningElement';
+}

@@ -1,6 +1,6 @@
 import type { Rule } from 'eslint';
-import { createRule, optionsSchema } from './create-rule';
-import { attributeName } from './jsx';
+import { createRule, optionsSchema, STRING_LIST_SCHEMA } from './create-rule';
+import { attributeName, elementName, isJsxOpeningElement } from './jsx';
 import { attributeExpression, attributeValue, isDynamicReference } from './static-value';
 
 export interface ValidPropRuleSpec {
@@ -11,6 +11,8 @@ export interface ValidPropRuleSpec {
     readonly prop: string;
     readonly values: readonly string[];
     readonly message: string;
+    /** Only check the prop on these elements (by name and the rule's options). */
+    readonly appliesTo?: (elementName: string, options: readonly unknown[]) => boolean;
   }[];
   readonly deprecated?: boolean;
 }
@@ -35,7 +37,7 @@ export function createValidPropRule(spec: ValidPropRuleSpec): Rule.RuleModule {
     meta: {
       type: 'problem',
       docs: { description: spec.description },
-      schema: optionsSchema({}, { allowUnknown: true }),
+      schema: optionsSchema({ touchables: STRING_LIST_SCHEMA }, { allowUnknown: true }),
       messages,
       ...(spec.deprecated === true ? { deprecated: true } : {}),
     },
@@ -46,6 +48,14 @@ export function createValidPropRule(spec: ValidPropRuleSpec): Rule.RuleModule {
           const index = spec.props.findIndex((entry) => entry.prop === name);
           const entry = spec.props[index];
           if (entry === undefined) return;
+          const { parent } = node;
+          if (
+            entry.appliesTo &&
+            isJsxOpeningElement(parent) &&
+            !entry.appliesTo(elementName(parent), context.options)
+          ) {
+            return;
+          }
           if (isDynamicReference(attributeExpression(node))) return;
           const value = attributeValue(node);
           if (!value.known || value.value === null || value.value === undefined) return;

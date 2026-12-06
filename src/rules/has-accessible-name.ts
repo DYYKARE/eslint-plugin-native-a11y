@@ -4,6 +4,7 @@ import {
   DEFAULT_CONTAINER_COMPONENTS,
   DEFAULT_TEXT_COMPONENTS,
   INTERACTIVE_ROLES,
+  isHostComponent,
   isNamelessComponent,
   isTouchable,
   LABEL_PROPS,
@@ -111,9 +112,11 @@ export default createRule('has-accessible-name', {
         const name = elementName(opening);
         const { attributes } = opening;
         const role = knownString(attributes, 'role') ?? knownString(attributes, 'accessibilityRole');
+        // A custom component with a role names itself from its own props
+        // (`<Chip role="checkbox" label="…" />`), so only React Native's components count.
         const isInteractive =
           (isTouchable(name, touchables) && role !== 'none' && role !== 'presentation') ||
-          (role !== undefined && INTERACTIVE_ROLES.includes(role));
+          (role !== undefined && INTERACTIVE_ROLES.includes(role) && isHostComponent(name, touchables));
         if (!isInteractive) return;
         if (hasSpreadProps(attributes) || isHidden(attributes) || hasLabel(attributes)) return;
         if (mayProvideName(node.children, options)) return;

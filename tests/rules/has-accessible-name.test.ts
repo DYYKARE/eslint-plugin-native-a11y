@@ -36,6 +36,8 @@ jsxTester.run('has-accessible-name', rule, {
     '<View><Image source={logo} /></View>',
     '<Image source={logo} />',
     '<View role="heading"><Text>Title</Text></View>',
+    // A custom chip names itself from its `label` prop (found in a real app).
+    '<FilterChip role="checkbox" label={t("filter.pregnantOnly")} selected={on} onPress={toggle} />',
     // Custom text component.
     {
       code: '<Pressable onPress={go}><Typography>Go</Typography></Pressable>',

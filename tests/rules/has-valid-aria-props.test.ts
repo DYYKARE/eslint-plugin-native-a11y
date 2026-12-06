@@ -11,6 +11,8 @@ jsxTester.run('has-valid-aria-props', rule, {
     // DOM elements are left to eslint-plugin-jsx-a11y.
     '<div aria-describedby="hint" />',
     { code: '<View aria-describedby="hint" />', options: [{ allow: ['aria-describedby'] }] },
+    // A shared design-system component may use aria-describedby on the web.
+    '<DesignButton aria-describedby="hint" />',
   ],
   invalid: [
     {
@@ -23,6 +25,10 @@ jsxTester.run('has-valid-aria-props', rule, {
     },
     {
       code: '<View aria-hidden="true" />',
+      errors: [{ messageId: 'notBoolean', data: { prop: 'aria-hidden' } }],
+    },
+    {
+      code: '<DesignButton aria-hidden="true" />',
       errors: [{ messageId: 'notBoolean', data: { prop: 'aria-hidden' } }],
     },
     {

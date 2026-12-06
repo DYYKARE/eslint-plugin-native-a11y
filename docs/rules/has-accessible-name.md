@@ -10,6 +10,8 @@ A button without a name is read as just "button". This is the most common access
 
 The name can come from `accessibilityLabel`, `aria-label`, `aria-labelledby` / `accessibilityLabelledBy`, text inside the element, or a labelled child (an image with `alt` or `accessibilityLabel`).
 
+An interactive `role` counts on React Native's own components and on your `touchables`. A custom component with a role, such as `<FilterChip role="checkbox" label="…" />`, is assumed to name itself from its own props.
+
 The rule only reports what it can be sure of. Text from a variable, a function call or a component it doesn't know is assumed to give a name. It reports when the only content is images, icons, SVG or empty layout views.
 
 Elements screen readers skip are not reported: `accessible={false}`, `role="none"`, `aria-hidden={true}`, or `accessibilityElementsHidden` (iOS) together with `importantForAccessibility="no-hide-descendants"` (Android). Hiding a control on one platform only is reported, because the other screen reader still finds it unnamed. Elements with spread props are skipped too.

@@ -10,7 +10,7 @@ React Native only implements some ARIA props: `aria-label`, `aria-labelledby`, `
 
 Boolean props need real booleans. `aria-hidden="true"` passes a string, which TypeScript catches but plain JavaScript does not.
 
-Lower-case DOM elements (`<div>`) are skipped; use eslint-plugin-jsx-a11y for those.
+Lower-case DOM elements (`<div>`) are skipped; use eslint-plugin-jsx-a11y for those. Unsupported `aria-*` props are only reported on React Native's own components (and your `touchables`): a shared design-system component may use them on the web. Value types are checked on every component.
 
 **WCAG:** [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value) (Level A)
 
