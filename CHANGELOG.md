@@ -4,6 +4,7 @@
 
 ### New
 
+- New rule `has-valid-accessibility-language`: `accessibilityLanguage` must be a well-formed BCP 47 tag, so VoiceOver uses the right voice (WCAG 3.1.2). In `recommended` ([#15](https://github.com/imssurya/eslint-plugin-native-a11y/pull/15), thanks @sakshi5925).
 - `has-accessible-name` checks React Native's `Switch` and `Slider`, which need a label even without an `onPress` ([#14](https://github.com/imssurya/eslint-plugin-native-a11y/pull/14), thanks @dipesh-singh07). Their message asks for a label, since a switch has no text inside it.
 
 ## 0.1.0 (2026-12-06)
