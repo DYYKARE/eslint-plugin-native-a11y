@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-06)
 
 First release. A drop-in successor to eslint-plugin-react-native-a11y 3.5.1.
 

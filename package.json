@@ -48,7 +48,8 @@
     "test:smoke": "npm run build && vitest run --config vitest.smoke.config.mts",
     "corpus": "node scripts/extract-incumbent-corpus.mjs",
     "check": "npm run typecheck && npm test && npm run test:smoke && npm run lint:package",
-    "lint:package": "npm run build && publint && attw --pack ."
+    "lint:package": "npm run build && publint && attw --pack .",
+    "prepublishOnly": "npm run check"
   },
   "peerDependencies": {
     "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0"

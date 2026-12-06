@@ -11,8 +11,6 @@ It is a maintained, drop-in successor to [eslint-plugin-react-native-a11y](https
 
 Every rule maps to a WCAG success criterion, so the results help with the European Accessibility Act and the US ADA Title II rule, which both point at WCAG.
 
-> **Status:** 0.1.0, not yet published to npm.
-
 ## Install
 
 ```sh
