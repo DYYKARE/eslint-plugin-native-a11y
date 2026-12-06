@@ -2,9 +2,8 @@ The MIT License (MIT)
 
 Copyright (c) 2026 the eslint-plugin-native-a11y contributors
 
-Portions (rule behavior, messages and the test cases in tests/compat/incumbent-corpus.json)
-come from eslint-plugin-react-native-a11y:
 Copyright (c) 2018 Formidable Labs, Inc.
+
 Copyright (c) 2016 Ethan Cohen
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
