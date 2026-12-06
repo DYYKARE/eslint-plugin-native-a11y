@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-06)
+
+The first release with outside contributions: thank you, @dipesh-singh07 and @sakshi5925.
 
 ### New
 
