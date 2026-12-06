@@ -98,6 +98,8 @@ export default createRule('has-accessible-name', {
     messages: {
       missingName:
         '<{{element}}> has no accessible name, so screen readers announce it without saying what it does. Add accessibilityLabel or aria-label, or text inside it.',
+      missingControlName:
+        '<{{element}}> has no accessible name, so screen readers announce it without saying what it controls. Add accessibilityLabel or aria-label.',
     },
   },
   create(context) {
@@ -121,7 +123,12 @@ export default createRule('has-accessible-name', {
         if (!isInteractive) return;
         if (hasSpreadProps(attributes) || isHidden(attributes) || hasLabel(attributes)) return;
         if (mayProvideName(node.children, options)) return;
-        context.report({ node: opening, messageId: 'missingName', data: { element: name } });
+        context.report({
+          node: opening,
+          // A switch or slider has no children to carry a name, so only a label fixes it.
+          messageId: isControl ? 'missingControlName' : 'missingName',
+          data: { element: name },
+        });
       },
     };
   },

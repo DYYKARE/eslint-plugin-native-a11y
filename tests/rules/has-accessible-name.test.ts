@@ -1,6 +1,11 @@
 import rule from '../../src/rules/has-accessible-name';
 import { jsxTester, tsxTester } from '../helpers/rule-tester';
 
+const missingControl = (element: string): { messageId: string; data: { element: string } } => ({
+  messageId: 'missingControlName',
+  data: { element },
+});
+
 const missing = (element: string): { messageId: string; data: { element: string } } => ({
   messageId: 'missingName',
   data: { element },
@@ -50,8 +55,8 @@ jsxTester.run('has-accessible-name', rule, {
     },
   ],
   invalid: [
-    { code: '<Switch value={on} onValueChange={set} />', errors: [missing('Switch')] },
-    { code: '<Slider value={volume} />', errors: [missing('Slider')] },
+    { code: '<Switch value={on} onValueChange={set} />', errors: [missingControl('Switch')] },
+    { code: '<Slider value={volume} />', errors: [missingControl('Slider')] },
     { code: '<Pressable onPress={close}><Ionicons name="close" /></Pressable>', errors: [missing('Pressable')] },
     { code: '<TouchableOpacity onPress={close}><CloseIcon /></TouchableOpacity>', errors: [missing('TouchableOpacity')] },
     { code: '<Pressable onPress={close} style={s.button} />', errors: [missing('Pressable')] },

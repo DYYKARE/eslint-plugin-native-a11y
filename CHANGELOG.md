@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### New
+
+- `has-accessible-name` checks React Native's `Switch` and `Slider`, which need a label even without an `onPress` ([#14](https://github.com/imssurya/eslint-plugin-native-a11y/pull/14), thanks @dipesh-singh07). Their message asks for a label, since a switch has no text inside it.
+
 ## 0.1.0 (2026-12-06)
 
 First release. A drop-in successor to eslint-plugin-react-native-a11y 3.5.1.
