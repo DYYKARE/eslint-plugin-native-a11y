@@ -127,6 +127,17 @@ Rules that take a `touchables` option (`has-accessible-name`, `has-valid-accessi
 - JavaScript and TypeScript (espree or typescript-eslint's parser).
 - Node.js 18.18 or later. The package is CommonJS with types, and has no runtime dependencies.
 
+## Test-time checks: `native-a11y`
+
+Lint sees one file at a time. [`native-a11y`](packages/native-a11y) checks what actually renders, through all your own components, in Jest or Vitest:
+
+```tsx
+await render(<ListingCard listing={goat} onToggleFavorite={save} />);
+expect(screen.root).toBeAccessible();
+```
+
+It works with React Native Testing Library 14 and 13 and with react-test-renderer, and has 11 rules (names, roles, inputs, toggles, nested controls, target size, text scaling).
+
 ## Contributing
 
 New rules, false-positive reports and fixes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are small and come with a test plan.

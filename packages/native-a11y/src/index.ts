@@ -1,0 +1,10 @@
+export { checkAccessibility, configure, resetConfiguration } from './check';
+export type { CheckOptions, RuleSetting, Violation } from './check';
+export { formatViolations } from './format';
+export { toBeAccessible } from './matcher';
+export type { MatcherResult } from './matcher';
+export { accessibleName } from './name';
+export type { AuditRule, RuleContext } from './rule';
+export { rules } from './rules';
+export { readTree } from './tree';
+export type { HostChild, HostElement } from './tree';

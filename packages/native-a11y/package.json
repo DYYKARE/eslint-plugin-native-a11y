@@ -1,0 +1,72 @@
+{
+  "name": "native-a11y",
+  "version": "0.1.0",
+  "description": "toBeAccessible(): accessibility checks for React Native component tests, on the rendered tree. Works with React Native Testing Library and react-test-renderer, in Jest and Vitest.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "testing",
+    "jest",
+    "vitest",
+    "testing-library",
+    "matcher"
+  ],
+  "homepage": "https://github.com/imssurya/eslint-plugin-native-a11y/tree/main/packages/native-a11y#readme",
+  "bugs": {
+    "url": "https://github.com/imssurya/eslint-plugin-native-a11y/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imssurya/eslint-plugin-native-a11y.git",
+    "directory": "packages/native-a11y"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./extend-expect": {
+      "types": "./dist/extend-expect.d.ts",
+      "default": "./dist/extend-expect.js"
+    },
+    "./vitest": {
+      "types": "./dist/vitest.d.mts",
+      "import": "./dist/vitest.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "docs"
+  ],
+  "sideEffects": [
+    "./dist/extend-expect.js",
+    "./dist/vitest.mjs"
+  ],
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs packages/native-a11y/dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint:package": "npm run build && publint && attw --pack . --profile node16 --ignore-rules cjs-resolves-to-esm",
+    "check": "npm run typecheck && npm test && npm run lint:package",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "vitest": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  }
+}

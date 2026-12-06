@@ -28,6 +28,19 @@ Node.js 20 or later for development. The project uses npm.
 
 Don't edit `tests/compat/incumbent-corpus.json`: it is the old plugin's test suite and proves this one is a drop-in replacement. If a change must break one of those cases on purpose, add it to `DIFFERENCES` in `tests/compat/incumbent-corpus.test.ts` with the reason, and explain it in the pull request.
 
+## Add a test-time rule
+
+Rules for [`native-a11y`](packages/native-a11y) check the rendered tree instead of the source.
+
+1. Create `packages/native-a11y/src/rules/<rule-name>.ts`, using [label-not-test-id](packages/native-a11y/src/rules/label-not-test-id.ts) as a template.
+   - A rule has an `id`, its `wcag` criteria, a `description` and a one-line `fix`.
+   - Its `check(element, { root, options })` returns one sentence about what is wrong, or `null`.
+   - Use the helpers in `src/element.ts` (`isInteractive`, `roleOf`…) and `src/name.ts` (`accessibleName`).
+2. Add it to `packages/native-a11y/src/rules/index.ts`.
+3. Add `packages/native-a11y/tests/rules/<rule-name>.test.ts` with `testRule(...)`. The fixtures in `tests/helpers.ts` (`pressable`, `text`, `textInput`, `image`) are shaped like what React Native renders.
+4. Add `packages/native-a11y/docs/rules/<rule-name>.md` and a row in its README.
+5. Run `npm run check:native-a11y`. If the rule depends on how a real component renders, add a case to `packages/native-a11y/integration/tests/real-components.test.js` and run `npm run test:integration` (it installs React Native there the first time: `npm ci --prefix packages/native-a11y/integration`).
+
 ## Report a false positive
 
 Open a "False positive" issue with the smallest code that triggers it, the rule, and what you expected. A failing test case in a pull request is even better.
