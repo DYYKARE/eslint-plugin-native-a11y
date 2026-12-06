@@ -18,6 +18,12 @@ jsxTester.run('has-accessible-name', rule, {
     '<Slider {...props} />',
     '<Switch accessible={false} />',
     '<VolumeSlider value={level} />',
+    // Your own Switch or Slider is a custom component: only React Native's are checked.
+    'function Slider({ x }) { return <View style={{ left: x }} />; }\nconst tabs = <Slider x={1} />;',
+    'export default function Slider() { return <View />; }\nconst tabs = <Slider />;',
+    'const Switch = (props) => <View {...props} />;\nconst row = <Switch />;',
+    "import { Switch } from './Switch';\nconst row = <Switch value={on} />;",
+    "import Slider from 'react-native-image-slider';\nconst gallery = <Slider images={images} />;",
     // Text inside gives the name.
     '<Pressable onPress={save}><Text>Save</Text></Pressable>',
     '<TouchableOpacity onPress={save}><View><Text>Save</Text></View></TouchableOpacity>',
@@ -57,6 +63,19 @@ jsxTester.run('has-accessible-name', rule, {
   invalid: [
     { code: '<Switch value={on} onValueChange={set} />', errors: [missingControl('Switch')] },
     { code: '<Slider value={volume} />', errors: [missingControl('Slider')] },
+    {
+      code: "import { Switch, View } from 'react-native';\nconst row = <View><Switch value={on} onValueChange={set} /></View>;",
+      errors: [missingControl('Switch')],
+    },
+    {
+      code: "import Slider from '@react-native-community/slider';\nconst volume = <Slider value={level} />;",
+      errors: [missingControl('Slider')],
+    },
+    {
+      code: "import { Switch } from './Switch';\nconst row = <Switch value={on} />;",
+      options: [{ touchables: ['Switch'] }],
+      errors: [missing('Switch')],
+    },
     { code: '<Pressable onPress={close}><Ionicons name="close" /></Pressable>', errors: [missing('Pressable')] },
     { code: '<TouchableOpacity onPress={close}><CloseIcon /></TouchableOpacity>', errors: [missing('TouchableOpacity')] },
     { code: '<Pressable onPress={close} style={s.button} />', errors: [missing('Pressable')] },

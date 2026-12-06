@@ -21,6 +21,37 @@ interface NameOptions {
   readonly iconComponents: readonly string[];
 }
 
+/** React Native's own controls that need a label even without `onPress`. `Slider` moved to the community package. */
+const CONTROLS: readonly string[] = ['Switch', 'Slider'];
+const CONTROL_SOURCES: readonly string[] = ['react-native', '@react-native-community/slider'];
+
+/**
+ * Names the file gives its own components, or imports from somewhere other than React Native.
+ * A `Switch` or `Slider` among them is a custom component (an animated `Slider` indicator, an
+ * image `Slider`), so it's only checked when listed in `touchables`.
+ */
+function customComponentNames(program: JSX.Program): Set<string> {
+  const names = new Set<string>();
+  for (const statement of program.body) {
+    const node =
+      (statement.type === 'ExportNamedDeclaration' || statement.type === 'ExportDefaultDeclaration') &&
+      statement.declaration
+        ? statement.declaration
+        : statement;
+    if (node.type === 'ImportDeclaration') {
+      if (CONTROL_SOURCES.includes(String(node.source.value))) continue;
+      for (const specifier of node.specifiers) names.add(specifier.local.name);
+    } else if ((node.type === 'FunctionDeclaration' || node.type === 'ClassDeclaration') && node.id) {
+      names.add(node.id.name);
+    } else if (node.type === 'VariableDeclaration') {
+      for (const declarator of node.declarations) {
+        if (declarator.id.type === 'Identifier') names.add(declarator.id.name);
+      }
+    }
+  }
+  return names;
+}
+
 /** A label prop that is present and not a known empty string. */
 function hasLabel(attributes: readonly JsxAttributeItem[]): boolean {
   return LABEL_PROPS.some((name) => {
@@ -108,6 +139,12 @@ export default createRule('has-accessible-name', {
       textComponents: stringListOption(context.options, 'textComponents'),
       iconComponents: stringListOption(context.options, 'iconComponents'),
     };
+    let customNames: Set<string> | undefined;
+    const isControl = (name: string): boolean => {
+      if (!CONTROLS.includes(name)) return false;
+      customNames ??= customComponentNames(context.sourceCode.ast);
+      return !customNames.has(name);
+    };
     return {
       JSXElement(node) {
         const opening = node.openingElement;
@@ -116,9 +153,9 @@ export default createRule('has-accessible-name', {
         const role = knownString(attributes, 'role') ?? knownString(attributes, 'accessibilityRole');
         // A custom component with a role names itself from its own props
         // (`<Chip role="checkbox" label="…" />`), so only React Native's components count.
-        const isControl = name === 'Switch' || name === 'Slider';
+        const control = isControl(name);
         const isInteractive =
-          ((isControl || isTouchable(name, touchables)) && role !== 'none' && role !== 'presentation') ||
+          ((control || isTouchable(name, touchables)) && role !== 'none' && role !== 'presentation') ||
           (role !== undefined && INTERACTIVE_ROLES.includes(role) && isHostComponent(name, touchables));
         if (!isInteractive) return;
         if (hasSpreadProps(attributes) || isHidden(attributes) || hasLabel(attributes)) return;
@@ -126,7 +163,7 @@ export default createRule('has-accessible-name', {
         context.report({
           node: opening,
           // A switch or slider has no children to carry a name, so only a label fixes it.
-          messageId: isControl ? 'missingControlName' : 'missingName',
+          messageId: control ? 'missingControlName' : 'missingName',
           data: { element: name },
         });
       },

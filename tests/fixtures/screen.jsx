@@ -1,4 +1,4 @@
-import { Image, Pressable, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, Switch, Text, TextInput, View } from 'react-native';
 
 export function Screen({ close, save, ids }) {
   return (
@@ -20,6 +20,12 @@ export function Screen({ close, save, ids }) {
       </View>
       <Image source={{ uri: 'https://example.com/a.png' }} />
       <View accessibilityState={{ disabled: 'yes' }} accessibilityValue={{ min: 0, max: 10 }} />
+      <Switch value={true} />
+      <Slider x={0} />
     </View>
   );
+}
+
+function Slider({ x }) {
+  return <View style={{ left: x }} />;
 }
