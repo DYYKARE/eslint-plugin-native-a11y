@@ -1,0 +1,67 @@
+# `native-a11y/has-accessible-name`
+
+Requires an accessible name on everything people press: touchables (`Pressable`, `Touchable*`) and elements with an interactive role (`button`, `link`, `switch`, `checkbox`, `tab`, …).
+
+**Configs:** `recommended`, `strict`
+
+## Why
+
+A button without a name is read as just "button". This is the most common accessibility bug in mobile apps: an icon-only close, back, menu or share button.
+
+The name can come from `accessibilityLabel`, `aria-label`, `aria-labelledby` / `accessibilityLabelledBy`, text inside the element, or a labelled child (an image with `alt` or `accessibilityLabel`).
+
+The rule only reports what it can be sure of. Text from a variable, a function call or a component it doesn't know is assumed to give a name. It reports when the only content is images, icons, SVG or empty layout views.
+
+Elements screen readers skip are not reported: `accessible={false}`, `role="none"`, `aria-hidden={true}`, or `accessibilityElementsHidden` (iOS) together with `importantForAccessibility="no-hide-descendants"` (Android). Hiding a control on one platform only is reported, because the other screen reader still finds it unnamed. Elements with spread props are skipped too.
+
+**WCAG:** [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value) (Level A)
+
+## Examples
+
+Incorrect:
+
+```jsx
+<Pressable onPress={close}>
+  <Ionicons name="close" />
+</Pressable>
+
+<Pressable onPress={close} accessibilityLabel="">
+  <CloseIcon />
+</Pressable>
+
+<View role="switch" onTouchEnd={toggle}>
+  <Svg>{/* … */}</Svg>
+</View>
+```
+
+Correct:
+
+```jsx
+<Pressable onPress={close} accessibilityLabel="Close">
+  <Ionicons name="close" />
+</Pressable>
+
+<Pressable onPress={save}>
+  <Text>Save</Text>
+</Pressable>
+
+<Pressable onPress={openProfile}>
+  <Image source={avatar} alt="Your profile" />
+</Pressable>
+```
+
+## Options
+
+All options are lists of component names.
+
+- `touchables`: extra components to treat like `Pressable`.
+- `textComponents`: components that render their children as text, like `Text` (for example `ThemedText`, `Typography`). Unknown components are already assumed to give a name; list a component here only if it wraps `Text` and you want an empty one reported.
+- `iconComponents`: extra components that never carry a name. Components named `*Icon` and the `@expo/vector-icons` sets are built in.
+
+```js
+'native-a11y/has-accessible-name': ['error', { touchables: ['MyButton'], iconComponents: ['Glyph'] }]
+```
+
+## Compared with eslint-plugin-react-native-a11y
+
+New rule.

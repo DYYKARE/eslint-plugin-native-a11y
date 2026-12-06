@@ -1,0 +1,28 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+First release. A drop-in successor to eslint-plugin-react-native-a11y 3.5.1.
+
+### Compatibility
+
+- All 14 rules of eslint-plugin-react-native-a11y, with the same names, options and messages. Its full test suite (209 cases) passes unchanged.
+- The `basic`, `ios`, `android` and `all` configs, with the same rules, for `.eslintrc`; flat versions under `flat/*`.
+- ESLint 8.57+, 9 and 10; Oxlint 1.x through JS plugins.
+
+### New
+
+- `has-accessible-name`: touchables and interactive roles need a name (WCAG 4.1.2).
+- `has-valid-aria-props`: `aria-*` props React Native supports, and their value types.
+- `no-disabled-font-scaling`: no `allowFontScaling={false}`, no `maxFontSizeMultiplier` below 2 (WCAG 1.4.4).
+- `no-test-id-as-label`: `testID` isn't reused as the spoken label.
+- `recommended` and `strict` configs (flat and `-legacy`).
+- `has-valid-accessibility-role` checks the `role` prop and knows the roles React Native added since 2022.
+- `aria-label`, `aria-labelledby` and `accessibilityLabelledBy` count as labels.
+
+### Fixed
+
+- `has-valid-accessibility-actions` no longer crashes on actions built with spreads (FormidableLabs/eslint-plugin-react-native-a11y#169).
+- `has-valid-accessibility-ignores-invert-colors` reads imports from the syntax tree, so double quotes and multi-line imports work.
+- `has-valid-accessibility-descriptors` offers its edit as a suggestion instead of an autofix.
+- `has-valid-accessibility-descriptors` skips elements hidden from screen readers on both platforms.

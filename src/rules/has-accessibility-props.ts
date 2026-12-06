@@ -1,0 +1,39 @@
+import { createRule, optionsSchema, STRING_LIST_SCHEMA, stringListOption } from '../util/create-rule';
+import { isTouchable } from '../util/components';
+import { elementName, getProp, hasAnyProp, hasEveryProp, hasProp } from '../util/jsx';
+import { looseBoolean } from '../util/static-value';
+
+const DEPRECATED_PROPS = ['accessibilityTraits', 'accessibilityComponentType'];
+
+export default createRule('has-accessibility-props', {
+  meta: {
+    type: 'problem',
+    deprecated: true,
+    docs: {
+      description:
+        'Enforce that touchables set either `accessibilityRole` or both of the removed `accessibilityTraits` and `accessibilityComponentType` props.',
+    },
+    schema: optionsSchema({ touchables: STRING_LIST_SCHEMA }, { allowUnknown: true }),
+    messages: {
+      mixedProps:
+        '<{{touchable}}> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set',
+    },
+  },
+  create(context) {
+    const touchables = stringListOption(context.options, 'touchables');
+    return {
+      JSXOpeningElement(node) {
+        const name = elementName(node);
+        const { attributes } = node;
+        if (
+          isTouchable(name, touchables) &&
+          hasAnyProp(attributes, DEPRECATED_PROPS) &&
+          (hasProp(attributes, 'accessibilityRole') || !hasEveryProp(attributes, DEPRECATED_PROPS)) &&
+          looseBoolean(getProp(attributes, 'accessible')) !== false
+        ) {
+          context.report({ node, messageId: 'mixedProps', data: { touchable: name } });
+        }
+      },
+    };
+  },
+});

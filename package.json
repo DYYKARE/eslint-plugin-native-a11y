@@ -1,0 +1,75 @@
+{
+  "name": "eslint-plugin-native-a11y",
+  "version": "0.1.0",
+  "description": "Accessibility lint rules for React Native and Expo. A maintained, drop-in successor to eslint-plugin-react-native-a11y, for ESLint 8, 9 and 10 and Oxlint.",
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "eslint-plugin",
+    "oxlint",
+    "a11y",
+    "accessibility",
+    "wcag",
+    "react-native",
+    "expo"
+  ],
+  "homepage": "https://github.com/imssurya/eslint-plugin-native-a11y#readme",
+  "bugs": {
+    "url": "https://github.com/imssurya/eslint-plugin-native-a11y/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imssurya/eslint-plugin-native-a11y.git"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "docs"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json && node scripts/esm-named-exports.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:smoke": "npm run build && vitest run --config vitest.smoke.config.mts",
+    "corpus": "node scripts/extract-incumbent-corpus.mjs",
+    "check": "npm run typecheck && npm test && npm run test:smoke && npm run lint:package",
+    "lint:package": "npm run build && publint && attw --pack ."
+  },
+  "peerDependencies": {
+    "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@types/estree-jsx": "^1.0.5",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0",
+    "eslint-v8": "npm:eslint@^8.57.1",
+    "eslint-v9": "npm:eslint@^9.39.5",
+    "espree": "^11.2.0",
+    "oxlint": "^1.96.0",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

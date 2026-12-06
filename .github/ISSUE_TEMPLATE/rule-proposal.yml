@@ -1,0 +1,36 @@
+name: Rule proposal
+description: Suggest a new rule or a new check in an existing rule
+labels: [rule proposal]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What accessibility problem does it catch?
+      description: Who is affected (screen reader, low vision, motor, cognitive) and how.
+    validations:
+      required: true
+  - type: input
+    id: wcag
+    attributes:
+      label: WCAG success criterion
+      placeholder: e.g. 4.1.2 Name, Role, Value
+  - type: textarea
+    id: incorrect
+    attributes:
+      label: Code the rule should report
+      render: jsx
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: Code the rule should accept
+      render: jsx
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Would you like to write it?
+      options:
+        - label: I'd like to open the pull request for this rule.

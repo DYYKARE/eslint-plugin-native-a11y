@@ -1,0 +1,43 @@
+# Contributing
+
+Thanks for helping make React Native apps accessible. Small pull requests are the best kind: one rule, one fix or one false positive at a time.
+
+## Set up
+
+```sh
+npm install
+npm test            # unit tests and the compatibility corpus
+npm run typecheck
+npm run test:smoke  # builds, then lints a fixture in ESLint 8, 9, 10 and Oxlint
+```
+
+Node.js 20 or later for development. The project uses npm.
+
+## Add a rule
+
+1. **Open an issue first** (use the "Rule proposal" template). Say what it catches, which WCAG criterion it maps to, and show code that is wrong and code that is right. Agreeing on scope first saves you rework.
+2. Create `src/rules/<rule-name>.ts`. Copy a small rule as a template, for example [no-test-id-as-label](src/rules/no-test-id-as-label.ts):
+   - build it with `createRule(name, { meta, create })` from `src/util/create-rule.ts`
+   - read props with the helpers in `src/util/jsx.ts`
+   - read values with `attributeValue` from `src/util/static-value.ts`, and **only report values that are `known`**: a variable, a call or a condition must never cause a report
+   - use `messageId`s and plain-English messages that say what to do
+3. Register it in `src/rules/index.ts`. Add it to `strict` in `src/configs.ts`; add it to `recommended` only if it has close to no false positives.
+4. Add `tests/rules/<rule-name>.test.ts` with valid and invalid cases. Include the tricky ones: spread props, dynamic values, custom components and TSX (`tsxTester`).
+5. Add `docs/rules/<rule-name>.md` (same sections as the other pages) and a row in the README's rules table.
+6. Run `npm run check`.
+
+Don't edit `tests/compat/incumbent-corpus.json`: it is the old plugin's test suite and proves this one is a drop-in replacement. If a change must break one of those cases on purpose, add it to `DIFFERENCES` in `tests/compat/incumbent-corpus.test.ts` with the reason, and explain it in the pull request.
+
+## Report a false positive
+
+Open a "False positive" issue with the smallest code that triggers it, the rule, and what you expected. A failing test case in a pull request is even better.
+
+## Pull requests
+
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(has-accessible-name): support textComponents` or `fix(has-valid-aria-props): allow aria-valuetext=""`.
+- Keep the pull request to one change, with tests.
+- AI tools are fine to use. You must understand every line you submit and be able to answer review questions about it. Write the pull request description yourself, and say if an AI tool wrote a large part of the code.
+
+## Code style
+
+TypeScript in strict mode: no `any`, no `as` without a comment saying why, explicit return types on exported functions, `interface` for object shapes and `type` for unions. File names are kebab-case.

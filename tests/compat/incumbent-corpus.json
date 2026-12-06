@@ -1,0 +1,1275 @@
+{
+  "source": "https://github.com/FormidableLabs/eslint-plugin-react-native-a11y/tree/e09227abfc739919c93ed8897c7844037fef2b98/__tests__",
+  "license": "MIT. Copyright (c) 2018 Formidable Labs, Inc. Copyright (c) 2016 Ethan Cohen. See LICENSE.",
+  "rules": {
+    "has-accessibility-hint": {
+      "valid": [
+        {
+          "code": "<TouchableOpacity />"
+        },
+        {
+          "code": "<TouchableOpacity\n                accessibilityHint=\"Navigates to the previous screen\"\n              />"
+        },
+        {
+          "code": "<TouchableOpacity\n                accessibilityLabel=\"Go back\"\n                accessibilityHint=\"Navigates to the previous screen\"\n              />"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<TouchableOpacity\n                accessibilityLabel=\"Go back\"\n              />",
+          "errors": [
+            {
+              "message": "has accessibilityLabel prop but no accessibilityHint",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        }
+      ]
+    },
+    "has-accessibility-props": {
+      "valid": [
+        {
+          "code": "<div />;"
+        },
+        {
+          "code": "<TouchableOpacit />;"
+        },
+        {
+          "code": "<TouchableOpacitys />;"
+        },
+        {
+          "code": "<Touchable accessibilityTraits=\"none\" accessibilityComponentType=\"none\"/>;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"none\" accessibilityComponentType=\"none\"/>;"
+        },
+        {
+          "code": "<TouchableHighlight accessibilityTraits=\"none\" accessibilityComponentType=\"none\"/>;"
+        },
+        {
+          "code": "<TouchableWithoutFeedback accessibilityTraits=\"none\" accessibilityComponentType=\"none\"/>;"
+        },
+        {
+          "code": "<TouchableNativeFeedback accessibilityTraits=\"none\" accessibilityComponentType=\"none\"/>;"
+        },
+        {
+          "code": "<div><TouchableNativeFeedback accessibilityTraits=\"none\" accessibilityComponentType=\"none\"/></div>;"
+        },
+        {
+          "code": "<div><TouchableNativeFeedback accessibilityRole=\"none\"/></div>;"
+        },
+        {
+          "code": "<div><TouchableNativeFeedback accessible={false}/></div>;"
+        },
+        {
+          "code": "<div><TouchableNativeFeedback accessibilityRole=\"none\"/></div>;"
+        },
+        {
+          "code": "<Touchable />;"
+        },
+        {
+          "code": "<TouchableOpacity />;"
+        },
+        {
+          "code": "<TouchableHighlight />;"
+        },
+        {
+          "code": "<TouchableWithoutFeedback />;"
+        },
+        {
+          "code": "<TouchableNativeFeedback />;"
+        },
+        {
+          "code": "<div><TouchableOpacity /></div>;"
+        },
+        {
+          "code": "<div><TouchableOpacity accessible={true}/></div>;"
+        },
+        {
+          "code": "<div><TouchableFoo accessible={true}/></div>;",
+          "options": [
+            {
+              "touchables": [
+                "TouchableFoo"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "<div><FooTouchable accessible={true}/></div>;",
+          "options": [
+            {
+              "touchables": [
+                "FooTouchable"
+              ]
+            }
+          ]
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"none\"/>;",
+          "errors": [
+            {
+              "message": "<TouchableOpacity> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityComponentType=\"none\"/>;",
+          "errors": [
+            {
+              "message": "<TouchableOpacity> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableHighlight accessibilityComponentType=\"none\"/>;",
+          "errors": [
+            {
+              "message": "<TouchableHighlight> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableHighlight accessibilityComponentType=\"none\"/>;",
+          "errors": [
+            {
+              "message": "<TouchableHighlight> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableWithoutFeedback accessibilityComponentType=\"none\"/>;",
+          "errors": [
+            {
+              "message": "<TouchableWithoutFeedback> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableWithoutFeedback accessibilityComponentType=\"none\"/>;",
+          "errors": [
+            {
+              "message": "<TouchableWithoutFeedback> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableNativeFeedback accessibilityComponentType=\"none\"/>;",
+          "errors": [
+            {
+              "message": "<TouchableNativeFeedback> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableNativeFeedback accessibilityComponentType=\"none\"/>;",
+          "errors": [
+            {
+              "message": "<TouchableNativeFeedback> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"none\" accessibilityComponentType=\"none\" />;",
+          "errors": [
+            {
+              "message": "<TouchableOpacity> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"none\" accessibilityTraits=\"none\" />;",
+          "errors": [
+            {
+              "message": "<TouchableOpacity> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"none\" accessibilityComponentType=\"none\" accessibilityTraits=\"none\" />;",
+          "errors": [
+            {
+              "message": "<TouchableOpacity> must only have either the accessibilityRole prop or both accessibilityTraits and accessibilityComponentType props set",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        }
+      ]
+    },
+    "has-valid-accessibility-actions": {
+      "valid": [
+        {
+          "code": "<View\n              accessibilityActions={[\n                {name: 'cut', label: 'cut'},\n                {name: 'copy', label: 'copy'},\n                {name: 'paste', label: 'paste'},\n              ]}\n              onAccessibilityAction={(event) => {\n                switch (event.nativeEvent.actionName) {\n                  case 'cut':\n                    Alert.alert('Alert', 'cut action success');\n                    break;\n                  case 'copy':\n                    Alert.alert('Alert', 'copy action success');\n                    break;\n                  case 'paste':\n                    Alert.alert('Alert', 'paste action success');\n                    break;\n                }\n              }}\n            />"
+        },
+        {
+          "code": "<View\n              accessibilityActions={[\n                {name: 'magicTap'},\n              ]}\n              onAccessibilityAction={(event) => {\n                switch (event.nativeEvent.actionName) {\n                  case 'magicTap':\n                    Alert.alert('Alert', 'magicTap action success');\n                    break;\n                }\n              }}\n            />"
+        },
+        {
+          "code": "<View\n              accessibilityActions={useMemo()}\n              onAccessibilityAction={useCallback()}\n            />"
+        },
+        {
+          "code": "const onAccessibilityAction = (event) => {\n                switch (event.nativeEvent.actionName) {\n                  case \"delete\":\n                    deleteAction();\n                    break;\n                  default:\n                    Alert.alert(\"Some text\");\n                }\n              }\n\n              const accessibilityActionsList = [{ name: \"delete\", label: \"Delete\" }];\n\n              <TouchableOpacity\n                accessibilityActions={accessibilityActionsList}\n                onAccessibilityAction={onAccessibilityAction}\n              />"
+        },
+        {
+          "code": "<TouchableOpacity\n              accessibilityActions={this.props.accessibilityActions}\n              onAccessibilityAction={this.props.onAccessibilityAction}\n            />"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<View\n              accessibilityActions={[\n                {name: 'cut', label: 'cut'},\n              ]}\n            />",
+          "errors": [
+            {
+              "message": "accessibilityActions: has accessibilityActions but onAccessibilityAction is not a function",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<View\n              onAccessibilityAction={(event) => {\n                switch (event.nativeEvent.actionName) {\n                  case 'cut':\n                    Alert.alert('Alert', 'cut action success');\n                    break;\n                }\n              }}\n            />",
+          "errors": [
+            {
+              "message": "accessibilityActions: has onAccessibilityAction function but no accessibilityActions Array",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<View\n              accessibilityActions={{\n                name: 'cut',\n                label: 'cut',\n              }}\n              onAccessibilityAction={(event) => {\n                switch (event.nativeEvent.actionName) {\n                  case 'cut':\n                    Alert.alert('Alert', 'cut action success');\n                    break;\n                }\n              }}\n            />",
+          "errors": [
+            {
+              "message": "accessibilityActions: value must be an Array",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<View\n              accessibilityActions={[]}\n              onAccessibilityAction={(event) => {\n                switch (event.nativeEvent.actionName) {\n                  case 'cut':\n                    Alert.alert('Alert', 'cut action success');\n                    break;\n                }\n              }}\n            />",
+          "errors": [
+            {
+              "message": "accessibilityActions: Array cannot be empty",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<View\n              accessibilityActions={[\n                {name: 'cut'},\n              ]}\n              onAccessibilityAction={(event) => {\n                switch (event.nativeEvent.actionName) {\n                  case 'cut':\n                    Alert.alert('Alert', 'cut action success');\n                    break;\n                }\n              }}\n            />",
+          "errors": [
+            {
+              "message": "accessibilityActions: custom action \"cut\" missing label",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<View\n              accessibilityActions={[\n                {label: 'cut'},\n              ]}\n              onAccessibilityAction={(event) => {\n                switch (event.nativeEvent.actionName) {\n                  case 'cut':\n                    Alert.alert('Alert', 'cut action success');\n                    break;\n                }\n              }}\n            />",
+          "errors": [
+            {
+              "message": "accessibilityActions: action missing name",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<View\n              accessibilityActions={[\n                {name: 'cut', label: 'cut', foo: 'bar'},\n              ]}\n              onAccessibilityAction={(event) => {\n                switch (event.nativeEvent.actionName) {\n                  case 'cut':\n                    Alert.alert('Alert', 'cut action success');\n                    break;\n                }\n              }}\n            />",
+          "errors": [
+            {
+              "message": "accessibilityActions: action \"cut\" contains unrecognised keys",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        }
+      ]
+    },
+    "has-valid-accessibility-component-type": {
+      "valid": [
+        {
+          "code": "<TouchableOpacity accessibilityComponentType=\"none\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityComponentType=\"button\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityComponentType=\"radiobutton_checked\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityComponentType=\"radiobutton_unchecked\" />;"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<TouchableOpacity accessibilityComponentType=\"duck\" />",
+          "errors": [
+            {
+              "message": "accessibilityComponentType must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityComponentType=\"non\" />;",
+          "errors": [
+            {
+              "message": "accessibilityComponentType must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityComponentType=\"nones\" />;",
+          "errors": [
+            {
+              "message": "accessibilityComponentType must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityComponentType=\"primary-button\" />",
+          "errors": [
+            {
+              "message": "accessibilityComponentType must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        }
+      ]
+    },
+    "has-valid-accessibility-descriptors": {
+      "valid": [
+        {
+          "code": "<View></View>;"
+        },
+        {
+          "code": "<Pressable role=\"button\">\n              <Text>Back</Text>\n             </Pressable>"
+        },
+        {
+          "code": "<Pressable accessibilityRole=\"button\">\n              <Text>Back</Text>\n             </Pressable>"
+        },
+        {
+          "code": "<TouchableOpacity\n              accessibilityLabel=\"Accessibility label.\"\n              accessibilityHint=\"Accessibility hint.\">\n              <Text>Back</Text>\n             </TouchableOpacity>"
+        },
+        {
+          "code": "<TouchableOpacity\n              accessibilityActions={[\n                {name: 'cut', label: 'cut'},\n                {name: 'copy', label: 'copy'},\n                {name: 'paste', label: 'paste'},\n              ]}\n              onAccessibilityAction={(event) => {\n                switch (event.nativeEvent.actionName) {\n                  case 'cut':\n                    Alert.alert('Alert', 'cut action success');\n                    break;\n                  case 'copy':\n                    Alert.alert('Alert', 'copy action success');\n                    break;\n                  case 'paste':\n                    Alert.alert('Alert', 'paste action success');\n                    break;\n                }\n              }}\n            />"
+        },
+        {
+          "code": "<TextInput accessibilityLabel=\"Accessibility label.\" />"
+        },
+        {
+          "code": "<TouchableOpacity accessible={false}>\n              <Text>Back</Text>\n             </TouchableOpacity>"
+        },
+        {
+          "code": "<TouchableBounce {...props} hostRef={hostRef} />"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<TouchableOpacity>\n              <Text>Back</Text>\n             </TouchableOpacity>",
+          "errors": [
+            {
+              "message": "Missing a11y props. Expected one of: accessibilityRole OR role OR BOTH accessibilityLabel + accessibilityHint OR BOTH accessibilityActions + onAccessibilityAction",
+              "type": "JSXOpeningElement"
+            }
+          ],
+          "output": "<TouchableOpacity accessibilityRole=\"button\">\n              <Text>Back</Text>\n             </TouchableOpacity>"
+        },
+        {
+          "code": "<TextInput />",
+          "errors": [
+            {
+              "message": "Missing a11y props. Expected one of: accessibilityRole OR role OR BOTH accessibilityLabel + accessibilityHint OR BOTH accessibilityActions + onAccessibilityAction",
+              "type": "JSXOpeningElement"
+            }
+          ],
+          "output": "<TextInput accessibilityLabel=\"Text input field\" />"
+        }
+      ]
+    },
+    "has-valid-accessibility-ignores-invert-colors": {
+      "valid": [
+        {
+          "code": "import { Text, Image, View } from './custom-image-component/Image';\n              const Component = () => (\n                <View>\n                  <Image />\n                </View>\n              );"
+        },
+        {
+          "code": "<View accessibilityIgnoresInvertColors></View>;"
+        },
+        {
+          "code": "<View accessibilityIgnoresInvertColors={true}></View>"
+        },
+        {
+          "code": "<View accessibilityIgnoresInvertColors={false}></View>"
+        },
+        {
+          "code": "<ScrollView accessibilityIgnoresInvertColors></ScrollView>"
+        },
+        {
+          "code": "<Image accessibilityIgnoresInvertColors />"
+        },
+        {
+          "code": "<View accessibilityIgnoresInvertColors><Image /></View>"
+        },
+        {
+          "code": "<View accessibilityIgnoresInvertColors><View><Image /></View></View>"
+        },
+        {
+          "code": "<View><View /></View>"
+        },
+        {
+          "code": "<FastImage accessibilityIgnoresInvertColors />",
+          "options": [
+            {
+              "invertableComponents": [
+                "FastImage"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "const invertColors = true;\n\n           const Component = () => (\n             <Image accessibilityIgnoresInvertColors={invertColors} />\n           );"
+        },
+        {
+          "code": "<Image accessibilityIgnoresInvertColors={shouldInvert ? true : false} />"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<View accessibilityIgnoresInvertColors=\"true\"></View>",
+          "errors": [
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "<View accessibilityIgnoresInvertColors={\"true\"}></View>",
+          "errors": [
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "<View accessibilityIgnoresInvertColors={\"False\"}></View>",
+          "errors": [
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "<View accessibilityIgnoresInvertColors={0}></View>",
+          "errors": [
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "<View accessibilityIgnoresInvertColors={1}>\n      <Image\n        style={{width: 50, height: 50}}\n        source={{uri: 'https://facebook.github.io/react-native/img/tiny_logo.png'}}\n      />\n    </View>",
+          "errors": [
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            },
+            {
+              "message": "Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "<View accessibilityIgnoresInvertColors={{enabled: 1}}></View>",
+          "errors": [
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "<View accessibilityIgnoresInvertColors={{value: true}}></View>",
+          "errors": [
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "<Image />",
+          "errors": [
+            {
+              "message": "Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "<View><Image /></View>",
+          "errors": [
+            {
+              "message": "Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "<View><View><Image /></View></View>",
+          "errors": [
+            {
+              "message": "Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "<FastImage />",
+          "options": [
+            {
+              "invertableComponents": [
+                "FastImage"
+              ]
+            }
+          ],
+          "errors": [
+            {
+              "message": "Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "import {\n    Image,\n    Button,\n    FlatList,\n    Platform,\n    ScrollView,\n    View,\n  } from 'react-native';\n  import FastImage from './components/FastImage'\n  const Component = () => (\n    <View>\n      <FastImage accessibilityIgnoresInvertColors />\n      <Image />\n    </View>\n  );",
+          "options": [
+            {
+              "invertableComponents": [
+                "FastImage"
+              ]
+            }
+          ],
+          "errors": [
+            {
+              "message": "Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "import {\n    Image,\n    Button,\n    FlatList,\n    Platform,\n    ScrollView,\n    View,\n  } from 'react-native';\n  import FastImage from './components/FastImage'\n  const Component = () => (\n    <View>\n      <FastImage />\n      <Image accessibilityIgnoresInvertColors={'true'} />\n    </View>\n  );",
+          "options": [
+            {
+              "invertableComponents": [
+                "FastImage"
+              ]
+            }
+          ],
+          "errors": [
+            {
+              "message": "Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop",
+              "type": "JSXElement"
+            },
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "import {\n    Image,\n    Button,\n    FlatList,\n    Platform,\n    ScrollView,\n    View,\n  } from 'react-native';\n  import FastImage from './components/FastImage'\n  const Component = () => (\n    <View>\n      <FastImage />\n      <FastImage accessibilityIgnoresInvertColors={'true'} />\n      <FastImage accessibilityIgnoresInvertColors={'false'} />\n      <Image />\n      <Image accessibilityIgnoresInvertColors={'true'} />\n      <Image accessibilityIgnoresInvertColors={'false'} />\n    </View>\n  );",
+          "options": [
+            {
+              "invertableComponents": [
+                "FastImage"
+              ]
+            }
+          ],
+          "errors": [
+            {
+              "message": "Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop",
+              "type": "JSXElement"
+            },
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            },
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            },
+            {
+              "message": "Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop",
+              "type": "JSXElement"
+            },
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            },
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "import React from 'react'\n    import { Image } from 'react-native';\n\n    export const RNImage = (props) => <Image source={props.source} />\n    ",
+          "errors": [
+            {
+              "message": "Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop",
+              "type": "JSXElement"
+            }
+          ]
+        },
+        {
+          "code": "import { FastImage } from './fast-image'\n  \n  const Component = (props) => (\n    <>\n      <FastImage />\n      <FastImage accessibilityIgnoresInvertColors={'true'} />\n    </>\n  );\n  ",
+          "options": [
+            {
+              "invertableComponents": [
+                "FastImage"
+              ]
+            }
+          ],
+          "errors": [
+            {
+              "message": "Found an element which will be inverted. Add the accessibilityIgnoresInvertColors prop",
+              "type": "JSXElement"
+            },
+            {
+              "message": "accessibilityIgnoresInvertColors prop is not a boolean value",
+              "type": "JSXElement"
+            }
+          ]
+        }
+      ]
+    },
+    "has-valid-accessibility-live-region": {
+      "valid": [
+        {
+          "code": "<Text accessibilityLiveRegion=\"none\">Click Me</Text>"
+        },
+        {
+          "code": "<Text accessibilityLiveRegion=\"polite\">Click Me</Text>"
+        },
+        {
+          "code": "<Text accessibilityLiveRegion=\"assertive\">Click Me</Text>"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<Text accessibilityLiveRegion >Click Me</Text>",
+          "errors": [
+            {
+              "message": "accessibilityLiveRegion must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<Text accessibilityLiveRegion=\"\">Click Me</Text>",
+          "errors": [
+            {
+              "message": "accessibilityLiveRegion must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<Text accessibilityLiveRegion=\"non\">Click Me</Text>",
+          "errors": [
+            {
+              "message": "accessibilityLiveRegion must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<Text accessibilityLiveRegion=\"nones\">Click Me</Text>",
+          "errors": [
+            {
+              "message": "accessibilityLiveRegion must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<Text accessibilityLiveRegion=\"rude\">Click Me</Text>",
+          "errors": [
+            {
+              "message": "accessibilityLiveRegion must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        }
+      ]
+    },
+    "has-valid-accessibility-role": {
+      "valid": [
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"adjustable\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"alert\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"button\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"checkbox\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"combobox\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"header\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"image\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"imagebutton\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"keyboardkey\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"link\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"menu\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"menubar\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"menuitem\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"none\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"progressbar\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"radio\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"radiogroup\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"scrollbar\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"search\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"spinbutton\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"summary\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"switch\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"tab\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"tablist\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"text\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"timer\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"toolbar\" />;"
+        },
+        {
+          "code": "<TouchableOpacity\n              {...restProps}\n              {...platformProps}\n              accessibilityRole={props.accessibilityRole ? 'switch' : undefined}\n            />"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"duck\" />",
+          "errors": [
+            {
+              "message": "accessibilityRole must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"key\" />;",
+          "errors": [
+            {
+              "message": "accessibilityRole must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"nones\" />;",
+          "errors": [
+            {
+              "message": "accessibilityRole must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityRole=\"primary-button\" />",
+          "errors": [
+            {
+              "message": "accessibilityRole must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        }
+      ]
+    },
+    "has-valid-accessibility-state": {
+      "valid": [
+        {
+          "code": "<TouchableOpacity accessibilityState={{ disabled: true }} />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityState={{ checked: true }} />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityState={{ checked: \"mixed\" }} />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityState={{ disabled: true, checked: true }} />;"
+        },
+        {
+          "code": "const active = true;\n\n             const Component = () => (\n               <TouchableOpacity accessibilityState={{ selected: active }} />\n             );"
+        },
+        {
+          "code": "const itemChecked = true;\n\n            <>\n              <TouchableHighlight accessibilityState={{ checked: itemChecked }} />\n              <TouchableHighlight accessibilityState={{ selected: itemChecked }} />\n            </>"
+        },
+        {
+          "code": "const isFirst = () => {\n              return something === \"example\";\n            }\n\n            <TouchableOpacity\n              accessible\n              accessibilityState={{ disabled: isFirst() }}\n              disabled={isFirst()}\n            />"
+        },
+        {
+          "code": "const myObj = {\n              myBool: true\n            };\n\n            <TouchableOpacity\n              accessible\n              accessibilityState={{ checked: myObj.myBool }}\n            />"
+        },
+        {
+          "code": "const accessibilityState = disabled\n              ? { disabled: true }\n              : { disabled: false };\n\n            <TouchableOpacity\n              accessibilityState={accessibilityState}\n            />"
+        },
+        {
+          "code": "<TouchableOpacity\n              {...localProps}\n              accessibilityState={accessibilityState}\n            />"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<TouchableOpacity accessibilityState=\"disabled\" />",
+          "errors": [
+            {
+              "message": "accessibilityState must be an object",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityState={[\"disabled\"]} />",
+          "errors": [
+            {
+              "message": "accessibilityState must be an object",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityState={{ disabled: \"yes\" }} />",
+          "errors": [
+            {
+              "message": "accessibilityState object: \"disabled\" value is not a boolean",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityState={{ checked: \"yes\" }} />",
+          "errors": [
+            {
+              "message": "accessibilityState object: \"checked\" value is not either a boolean or 'mixed'",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityState={{ foo: true }} />",
+          "errors": [
+            {
+              "message": "accessibilityState object: \"foo\" is not a valid key",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityState={{ foo: \"yes\" }} />",
+          "errors": [
+            {
+              "message": "accessibilityState object: \"foo\" is not a valid key",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "const active = true;\n      \n             const Component = () => (\n               <TouchableOpacity accessibilityState={{ selected: \"active\" }} />\n             );",
+          "errors": [
+            {
+              "message": "accessibilityState object: \"selected\" value is not a boolean",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        }
+      ]
+    },
+    "has-valid-accessibility-states": {
+      "valid": [
+        {
+          "code": "<TouchableOpacity accessibilityStates=\"selected\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityStates=\"disabled\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityStates={[\"selected\"]} />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityStates={[\"disabled\"]} />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityStates={[\"selected\", \"disabled\"]} />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityStates={[\"disabled\", \"selected\"]} />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityStates={[\"\"]} />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityStates={[]} />;"
+        },
+        {
+          "code": "<TouchableHighlight accessibilityStates={props.disabled ? [\"disabled\"]: []} />"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<TouchableOpacity accessibilityStates=\"enabled\" />",
+          "errors": [
+            {
+              "message": "accessibilityStates must be one, both or neither of the defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityStates=\"none\" />;",
+          "errors": [
+            {
+              "message": "accessibilityStates must be one, both or neither of the defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityStates=\"primary-button\" />",
+          "errors": [
+            {
+              "message": "accessibilityStates must be one, both or neither of the defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        }
+      ]
+    },
+    "has-valid-accessibility-traits": {
+      "valid": [
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"none\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"button\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"link\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"header\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"search\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"image\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"selected\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"plays\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"key\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"text\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"summary\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"disabled\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"frequentUpdates\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"startsMedia\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"adjustable\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"allowsDirectInteraction\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"pageTurn\" />;"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits={[\"button\", \"selected\"]} />;"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"duck\" />",
+          "errors": [
+            {
+              "message": "accessibilityTraits must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"non\" />;",
+          "errors": [
+            {
+              "message": "accessibilityTraits must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"nones\" />;",
+          "errors": [
+            {
+              "message": "accessibilityTraits must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityTraits=\"primary-button\" />",
+          "errors": [
+            {
+              "message": "accessibilityTraits must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        }
+      ]
+    },
+    "has-valid-accessibility-value": {
+      "valid": [
+        {
+          "code": "<TouchableOpacity accessibilityValue={{ min: 0, now: 50, max: 100 }} />"
+        },
+        {
+          "code": "<TouchableOpacity accessibilityValue={{ text: \"foo\" }} />"
+        },
+        {
+          "code": "<TouchableOpacity\n              accessibilityValue={this.props.accessibilityValue}\n            />"
+        },
+        {
+          "code": "<TouchableOpacity\n              accessibilityValue={{\n                min: 0,\n                now: this.state.current,\n                max: 100\n              }} />"
+        },
+        {
+          "code": "<TouchableOpacity\n              accessibilityValue={{\n                text: this.props.text\n              }} />"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<TouchableOpacity accessibilityValue={{ min: 0, now: 50, max: 100, text: \"foo\" }} />",
+          "errors": [
+            {
+              "message": "accessibilityValue object must only contain either min, now, max *or* text",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityValue={{ now: 50 }} />",
+          "errors": [
+            {
+              "message": "accessibilityValue object is missing min value",
+              "type": "JSXOpeningElement"
+            },
+            {
+              "message": "accessibilityValue object is missing max value",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityValue=\"foo\" />",
+          "errors": [
+            {
+              "message": "accessibilityValue must be an object",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityValue={{ min: \"0\", now: \"50\", max: \"100\" }} />",
+          "errors": [
+            {
+              "message": "accessibilityValue min value must be an integer",
+              "type": "JSXOpeningElement"
+            },
+            {
+              "message": "accessibilityValue now value must be an integer",
+              "type": "JSXOpeningElement"
+            },
+            {
+              "message": "accessibilityValue max value must be an integer",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity accessibilityValue={{ text: 0 }} />",
+          "errors": [
+            {
+              "message": "accessibilityValue text value must be a string",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        }
+      ]
+    },
+    "has-valid-important-for-accessibility": {
+      "valid": [
+        {
+          "code": "<View importantForAccessibility=\"auto\"/>"
+        },
+        {
+          "code": "<View importantForAccessibility=\"yes\"/>"
+        },
+        {
+          "code": "<View importantForAccessibility=\"no\"/>"
+        },
+        {
+          "code": "<View importantForAccessibility=\"no-hide-descendants\"/>"
+        },
+        {
+          "code": "<View importantForAccessibility={isHidden ? \"no-hide-descendants\" : \"yes\"} />"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<View importantForAccessibility=\"\" />",
+          "errors": [
+            {
+              "message": "importantForAccessibility must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<View importantForAccessibility=\"aut\" />",
+          "errors": [
+            {
+              "message": "importantForAccessibility must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        },
+        {
+          "code": "<View importantForAccessibility=\"autoyes\" />",
+          "errors": [
+            {
+              "message": "importantForAccessibility must be one of defined values",
+              "type": "JSXAttribute"
+            }
+          ]
+        }
+      ]
+    },
+    "no-nested-touchables": {
+      "valid": [
+        {
+          "code": "<TouchableOpacity\n      accessibilityTraits=\"button\"\n      accessibilityComponentType=\"button\"\n      accessibilityLabel=\"Tap Me!\"\n      accessible={true}\n    />"
+        },
+        {
+          "code": "<TouchableOpacity\n      accessibilityTraits=\"button\"\n      accessibilityComponentType=\"button\"\n      accessibilityLabel=\"Tap Me!\"\n      accessible={true}\n    ><Text>submit</Text><View><Text>cancel</Text></View></TouchableOpacity>"
+        }
+      ],
+      "invalid": [
+        {
+          "code": "<TouchableOpacity\n                accessibilityTraits=\"button\"\n                accessibilityComponentType=\"button\"\n                accessibilityLabel=\"Tap Me!\"\n                accessible={true}\n              >\n                <Button />\n              </TouchableOpacity>",
+          "errors": [
+            {
+              "message": "Elements with accessible={true} must not have any clickable elements inside",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity\n  accessibilityTraits=\"button\"\n  accessibilityComponentType=\"button\"\n  accessibilityLabel=\"Tap Me!\"\n  accessible={true}\n><View><Text><Button>button</Button></Text></View></TouchableOpacity>",
+          "errors": [
+            {
+              "message": "Elements with accessible={true} must not have any clickable elements inside",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity\n  accessibilityTraits=\"button\"\n  accessibilityComponentType=\"button\"\n  accessibilityLabel=\"Tap Me!\"\n  accessible={true}\n><TouchableOpacity><Text>Nested</Text></TouchableOpacity></TouchableOpacity>",
+          "errors": [
+            {
+              "message": "Elements with accessible={true} must not have any clickable elements inside",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        },
+        {
+          "code": "<TouchableOpacity\n  accessibilityTraits=\"button\"\n  accessibilityComponentType=\"button\"\n  accessibilityLabel=\"Tap Me!\"\n  accessible={true}\n><Pressable><Text>Nested</Text></Pressable></TouchableOpacity>",
+          "errors": [
+            {
+              "message": "Elements with accessible={true} must not have any clickable elements inside",
+              "type": "JSXOpeningElement"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

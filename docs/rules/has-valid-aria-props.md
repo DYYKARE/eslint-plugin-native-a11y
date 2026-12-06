@@ -1,0 +1,49 @@
+# `native-a11y/has-valid-aria-props`
+
+Checks the `aria-*` props React Native supports (0.71 and later) and their value types.
+
+**Configs:** `recommended`, `strict`
+
+## Why
+
+React Native only implements some ARIA props: `aria-label`, `aria-labelledby`, `aria-hidden`, `aria-live`, `aria-modal`, `aria-busy`, `aria-checked`, `aria-disabled`, `aria-expanded`, `aria-selected`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext`. Any other `aria-*` prop (for example `aria-describedby` or `aria-pressed`) is silently ignored on iOS and Android.
+
+Boolean props need real booleans. `aria-hidden="true"` passes a string, which TypeScript catches but plain JavaScript does not.
+
+Lower-case DOM elements (`<div>`) are skipped; use eslint-plugin-jsx-a11y for those.
+
+**WCAG:** [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value) (Level A)
+
+## Examples
+
+Incorrect:
+
+```jsx
+<View aria-describedby="hint" />
+<View aria-hidden="true" />
+<View aria-checked="true" />
+<View aria-live="rude" />
+<Slider aria-valuenow="42" />
+<View aria-label="" />
+```
+
+Correct:
+
+```jsx
+<View aria-label="Volume" aria-valuemin={0} aria-valuemax={100} aria-valuenow={42} />
+<View aria-hidden={true} />
+<View aria-checked="mixed" />
+<View aria-live="polite" />
+```
+
+## Options
+
+`allow` (string[]): `aria-*` props to accept anyway, for example when the same code also runs on the web through react-native-web.
+
+```js
+'native-a11y/has-valid-aria-props': ['error', { allow: ['aria-describedby'] }]
+```
+
+## Compared with eslint-plugin-react-native-a11y
+
+New rule.

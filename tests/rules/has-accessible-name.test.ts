@@ -1,0 +1,79 @@
+import rule from '../../src/rules/has-accessible-name';
+import { jsxTester, tsxTester } from '../helpers/rule-tester';
+
+const missing = (element: string): { messageId: string; data: { element: string } } => ({
+  messageId: 'missingName',
+  data: { element },
+});
+
+jsxTester.run('has-accessible-name', rule, {
+  valid: [
+    // Text inside gives the name.
+    '<Pressable onPress={save}><Text>Save</Text></Pressable>',
+    '<TouchableOpacity onPress={save}><View><Text>Save</Text></View></TouchableOpacity>',
+    '<Pressable onPress={save}><Text>{t("save")}</Text></Pressable>',
+    '<Pressable onPress={save}>Save</Pressable>',
+    '<Pressable onPress={save}>{"Save"}</Pressable>',
+    // A label prop gives the name.
+    '<Pressable onPress={close} accessibilityLabel="Close"><Ionicons name="close" /></Pressable>',
+    '<Pressable onPress={close} aria-label="Close"><Ionicons name="close" /></Pressable>',
+    '<Pressable onPress={close} aria-labelledby="close-label"><CloseIcon /></Pressable>',
+    '<Pressable onPress={close} accessibilityLabel={t("close")}><CloseIcon /></Pressable>',
+    // A labelled child, or an image with alt text, names the control.
+    '<Pressable onPress={open}><Image source={avatar} accessibilityLabel="Profile" /></Pressable>',
+    '<Pressable onPress={open}><Image source={avatar} alt="Profile" /></Pressable>',
+    // Anything the rule can't see into is assumed to carry a name.
+    '<Pressable onPress={go}>{label}</Pressable>',
+    '<Pressable onPress={go}><ButtonLabel /></Pressable>',
+    '<Pressable onPress={go}>{renderContent()}</Pressable>',
+    '<Pressable onPress={go} {...props} />',
+    // Hidden or grouped elements are not announced on their own.
+    '<Pressable onPress={dismiss} accessible={false} style={styles.backdrop} />',
+    '<Pressable onPress={dismiss} aria-hidden={true} />',
+    '<Pressable onPress={dismiss} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />',
+    '<Pressable onPress={dismiss} role="none" />',
+    // Not interactive.
+    '<View><Image source={logo} /></View>',
+    '<Image source={logo} />',
+    '<View role="heading"><Text>Title</Text></View>',
+    // Custom text component.
+    {
+      code: '<Pressable onPress={go}><Typography>Go</Typography></Pressable>',
+      options: [{ textComponents: ['Typography'] }],
+    },
+  ],
+  invalid: [
+    { code: '<Pressable onPress={close}><Ionicons name="close" /></Pressable>', errors: [missing('Pressable')] },
+    { code: '<TouchableOpacity onPress={close}><CloseIcon /></TouchableOpacity>', errors: [missing('TouchableOpacity')] },
+    { code: '<Pressable onPress={close} style={s.button} />', errors: [missing('Pressable')] },
+    // Hidden on Android only: VoiceOver still finds it.
+    { code: '<Pressable onPress={close} importantForAccessibility="no-hide-descendants" />', errors: [missing('Pressable')] },
+    { code: '<Pressable onPress={open}><Image source={avatar} /></Pressable>', errors: [missing('Pressable')] },
+    { code: '<Pressable onPress={open}><View><Svg /></View></Pressable>', errors: [missing('Pressable')] },
+    { code: '<Pressable onPress={open}><Text /></Pressable>', errors: [missing('Pressable')] },
+    { code: '<Pressable onPress={close} accessibilityLabel=""><CloseIcon /></Pressable>', errors: [missing('Pressable')] },
+    { code: '<Pressable onPress={close} aria-label="  "><CloseIcon /></Pressable>', errors: [missing('Pressable')] },
+    { code: '<View role="button" onTouchEnd={close}><CloseIcon /></View>', errors: [missing('View')] },
+    { code: '<View accessibilityRole="switch"><Svg /></View>', errors: [missing('View')] },
+    {
+      code: '<MyButton onPress={close}><CloseIcon /></MyButton>',
+      options: [{ touchables: ['MyButton'] }],
+      errors: [missing('MyButton')],
+    },
+    {
+      code: '<Pressable onPress={close}><Glyph name="x" /></Pressable>',
+      options: [{ iconComponents: ['Glyph'] }],
+      errors: [missing('Pressable')],
+    },
+  ],
+});
+
+tsxTester.run('has-accessible-name (TSX)', rule, {
+  valid: ['<Pressable onPress={close} accessibilityLabel={"Close" as const}><CloseIcon /></Pressable>'],
+  invalid: [
+    {
+      code: 'const x = <Pressable onPress={(): void => close()}><CloseIcon size={24 as number} /></Pressable>;',
+      errors: [missing('Pressable')],
+    },
+  ],
+});
