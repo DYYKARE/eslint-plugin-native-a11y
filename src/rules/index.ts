@@ -18,6 +18,7 @@ import hasValidImportantForAccessibility from './has-valid-important-for-accessi
 import noDisabledFontScaling from './no-disabled-font-scaling';
 import noNestedTouchables from './no-nested-touchables';
 import noTestIdAsLabel from './no-test-id-as-label';
+import textInputHasLabel from './text-input-has-label';
 
 export const rules = {
   'has-accessibility-hint': hasAccessibilityHint,
@@ -39,6 +40,7 @@ export const rules = {
   'no-disabled-font-scaling': noDisabledFontScaling,
   'no-nested-touchables': noNestedTouchables,
   'no-test-id-as-label': noTestIdAsLabel,
+  'text-input-has-label': textInputHasLabel,
 } satisfies Record<string, Rule.RuleModule>;
 
 export type RuleName = keyof typeof rules;
