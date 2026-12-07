@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## Unreleased
+
+- New rule `switch-has-name`: a switch needs an accessible name that says what it turns on or off, or it's announced as just "switch, off" (WCAG 4.1.2). On by default ([#24](https://github.com/imssurya/eslint-plugin-native-a11y/pull/24), thanks @TariQMah).
+
+## 0.1.0 (2026-12-06)
 
 First release.
 
