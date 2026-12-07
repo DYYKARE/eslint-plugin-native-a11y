@@ -44,6 +44,7 @@ const RECOMMENDED: RuleSet = {
   'has-valid-aria-props': 'error',
   'has-valid-important-for-accessibility': 'error',
   'no-disabled-font-scaling': 'warn',
+  'no-hint-repeats-label': 'error',
   'no-nested-touchables': 'error',
   'no-test-id-as-label': 'error',
 };
