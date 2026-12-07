@@ -7,6 +7,7 @@ import noDisabledFontScaling from './no-disabled-font-scaling';
 import noNestedInteractive from './no-nested-interactive';
 import pressableHasName from './pressable-has-name';
 import pressableHasRole from './pressable-has-role';
+import switchHasName from './switch-has-name';
 import textInputHasName from './text-input-has-name';
 import toggleHasState from './toggle-has-state';
 import touchTargetSize from './touch-target-size';
@@ -18,6 +19,7 @@ export const rules: readonly AuditRule[] = [
   textInputHasName,
   imageHasName,
   headingHasName,
+  switchHasName,
   toggleHasState,
   adjustableHasValue,
   noNestedInteractive,

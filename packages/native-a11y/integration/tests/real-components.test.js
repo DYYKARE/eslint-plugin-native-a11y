@@ -36,6 +36,7 @@ const cases = [
   ['TextInput with a placeholder only', <TextInput placeholder="Search" />, ['text-input-has-name']],
   ['TextInput with a label', <TextInput placeholder="Search" accessibilityLabel="Search listings" />, []],
   ['Switch', <Switch value onValueChange={noop} accessibilityLabel="Notifications" />, []],
+  ['Switch without a label', <Switch value onValueChange={noop} />, ['switch-has-name']],
   ['accessible Image without a label', <Image source={photo} accessible />, ['image-has-name']],
   ['decorative Image', <Image source={photo} />, []],
   ['pressable Text without a role', <Text onPress={noop}>Terms</Text>, ['pressable-has-role']],
