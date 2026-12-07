@@ -2,6 +2,8 @@
 
 Checks custom accessibility actions: `accessibilityActions` must be a non-empty array of `{ name, label }` objects, handled by an `onAccessibilityAction` function.
 
+When `onAccessibilityAction` is an inline function with a `switch` on `event.nativeEvent.actionName`, it also reports declared actions that no `case` handles.
+
 **Configs:** `recommended`, `strict`, `basic`, `ios`, `android`, `all`
 
 ## Why
@@ -18,6 +20,17 @@ Incorrect:
 <View accessibilityActions={[{ name: 'delete' }]} onAccessibilityAction={onAction} />
 <View accessibilityActions={[]} onAccessibilityAction={onAction} />
 <View accessibilityActions={[{ name: 'activate' }]} />
+<View
+  accessibilityActions={[{ name: 'activate' }, { name: 'delete', label: 'Delete message' }]}
+  onAccessibilityAction={(event) => {
+    switch (event.nativeEvent.actionName) {
+      case 'activate':
+        open();
+        break;
+      // 'delete' is announced but does nothing
+    }
+  }}
+/>
 ```
 
 Correct:
@@ -34,7 +47,22 @@ Correct:
   ]}
   onAccessibilityAction={onAction}
 />
+<View
+  accessibilityActions={[{ name: 'activate' }, { name: 'delete', label: 'Delete message' }]}
+  onAccessibilityAction={(event) => {
+    switch (event.nativeEvent.actionName) {
+      case 'activate':
+        open();
+        break;
+      case 'delete':
+        remove();
+        break;
+    }
+  }}
+/>
 ```
+
+The unhandled-action check only reads what it can be sure of. It stays quiet when the handler is a variable or a call, when the `switch` has a `default`, when a `case` is not a string, when `actionName` is read anywhere outside the `switch` (an `if`, a callback), and for actions whose name it can't see.
 
 ## Options
 
@@ -44,3 +72,4 @@ None.
 
 - No longer crashes ESLint on actions built with conditional spreads ([eslint-plugin-react-native-a11y#169](https://github.com/FormidableLabs/eslint-plugin-react-native-a11y/pull/169)).
 - Actions it can't see (variables, spreads) are skipped instead of guessed at.
+- Reports declared actions that an inline handler's `switch` never handles.
