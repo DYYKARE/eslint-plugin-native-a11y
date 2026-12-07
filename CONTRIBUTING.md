@@ -8,6 +8,8 @@ Issues labelled [`good first issue`](https://github.com/imssurya/eslint-plugin-n
 
 Good first issues are for your first contribution here. Please take one at a time, and once you've had one merged, pick from `help wanted` instead, so newcomers always have somewhere to start.
 
+Comment `/assign` first; PRs for issues assigned to someone else, or opened without asking, may be closed.
+
 ## Set up
 
 ```sh
