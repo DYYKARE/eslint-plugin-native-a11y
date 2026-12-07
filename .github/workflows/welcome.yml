@@ -1,12 +1,9 @@
 name: Welcome
 
+# Greets someone's first issue. Pull requests get a person's reply instead: welcoming them from
+# a workflow would need pull_request_target, which GitHub blocks on public repos by default.
 on:
   issues:
-    types: [opened]
-  # pull_request_target, not pull_request: a pull_request run from a fork gets a
-  # read-only token and waits for approval, so it could not post the welcome.
-  # This is safe only because the job never checks out or runs the pull request's code.
-  pull_request_target:
     types: [opened]
 
 permissions: {}
@@ -16,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       issues: write
-      pull-requests: write
     steps:
       - uses: actions/first-interaction@1c4688942c71f71d4f5502a26ea67c331730fa4d # v3.1.0
         with:
           issue_message: |
             Thanks for opening your first issue here! I'll reply within a day. To work on an issue labelled `good first issue` or `help wanted`, comment `/assign` and it's yours. [CONTRIBUTING.md](https://github.com/imssurya/eslint-plugin-native-a11y/blob/main/CONTRIBUTING.md) has a step-by-step guide for adding a rule.
+          # The action requires this input even though this workflow never runs on pull requests.
           pr_message: |
-            Thanks for your first pull request! I'll review it within a day. CI for first-time contributors may need my approval to start, and I'll take care of that.
+            Thanks for your first pull request! I'll review it within a day.
