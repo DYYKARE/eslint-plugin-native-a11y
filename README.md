@@ -101,6 +101,7 @@ What behaves differently:
 | [no-disabled-font-scaling](docs/rules/no-disabled-font-scaling.md) | No `allowFontScaling={false}`, no `maxFontSizeMultiplier` below 2 | 1.4.4 | ⚠️ 🆕 |
 | [no-test-id-as-label](docs/rules/no-test-id-as-label.md) | `testID` isn't reused as the spoken label | 2.4.6 | ✅ 🆕 |
 | [no-hint-repeats-label](docs/rules/no-hint-repeats-label.md) | `accessibilityHint` doesn't repeat the label | 2.4.6 | ✅ 🆕 |
+| [text-input-has-label](docs/rules/text-input-has-label.md) | `TextInput` has a label, not just a placeholder | 3.3.2, 4.1.2 | 🆕 |
 | [has-valid-accessibility-language](docs/rules/has-valid-accessibility-language.md) | `accessibilityLanguage` is a well-formed BCP 47 language tag | 3.1.2 | ✅ 🆕 |
 | [has-valid-accessibility-descriptors](docs/rules/has-valid-accessibility-descriptors.md) | Touchables and `TextInput` have a role, label or actions | 4.1.2 | ✅ |
 | [has-valid-accessibility-role](docs/rules/has-valid-accessibility-role.md) | `accessibilityRole` and `role` values exist | 4.1.2 | ✅ |
@@ -117,10 +118,35 @@ What behaves differently:
 | [has-valid-accessibility-traits](docs/rules/has-valid-accessibility-traits.md) | The removed `accessibilityTraits` | – | 🗑️ |
 | [has-valid-accessibility-states](docs/rules/has-valid-accessibility-states.md) | The removed `accessibilityStates` | – | 🗑️ |
 
-Rules that take a `touchables` option (`has-accessible-name`, `has-valid-accessibility-descriptors`, `no-nested-touchables`, `has-accessibility-props`) accept your own button components:
+### Shared component settings
+
+Configure custom components once in `settings['native-a11y']`, instead of repeating them in every rule:
 
 ```js
-'native-a11y/has-accessible-name': ['error', { touchables: ['MyButton'] }]
+export default [{
+  settings: {
+    'native-a11y': {
+      touchables: ['MyButton'],
+      textComponents: ['Typography'],
+      iconComponents: ['Glyph'],
+    },
+  },
+  // ...plugin config
+}]
+```
+
+These settings are supported by rules that classify components:
+
+| Setting | Rules |
+|---|---|
+| `touchables` | `has-accessible-name`, `has-valid-accessibility-descriptors`, `has-valid-accessibility-role`, `has-valid-aria-props`, `no-nested-touchables`, `has-accessibility-props` |
+| `textComponents` | `has-accessible-name` |
+| `iconComponents` | `has-accessible-name` |
+
+Rule-level lists are merged with project settings, so they can both remain in use:
+
+```js
+'native-a11y/has-accessible-name': ['error', { touchables: ['RuleButton'] }]
 ```
 
 ## Compatibility
