@@ -16,6 +16,7 @@ import hasValidAccessibilityValue from './has-valid-accessibility-value';
 import hasValidAriaProps from './has-valid-aria-props';
 import hasValidImportantForAccessibility from './has-valid-important-for-accessibility';
 import noDisabledFontScaling from './no-disabled-font-scaling';
+import noHintRepeatsLabel from './no-hint-repeats-label';
 import noNestedTouchables from './no-nested-touchables';
 import noTestIdAsLabel from './no-test-id-as-label';
 import textInputHasLabel from './text-input-has-label';
@@ -38,6 +39,7 @@ export const rules = {
   'has-valid-aria-props': hasValidAriaProps,
   'has-valid-important-for-accessibility': hasValidImportantForAccessibility,
   'no-disabled-font-scaling': noDisabledFontScaling,
+  'no-hint-repeats-label': noHintRepeatsLabel,
   'no-nested-touchables': noNestedTouchables,
   'no-test-id-as-label': noTestIdAsLabel,
   'text-input-has-label': textInputHasLabel,
