@@ -1,5 +1,5 @@
-import { Linter } from 'eslint';
-import type { Rule } from 'eslint';
+import type { Linter as LinterType, Rule } from 'eslint';
+import { ESLINT_MAJOR, eslint } from './eslint';
 
 export interface Report {
   readonly message: string;
@@ -49,18 +49,31 @@ export function lintWithRule(
     },
   };
 
-  const config: Linter.Config[] = [
-    {
-      plugins: { t: { rules: { r: spyRule } } },
-      rules: { 't/r': ['error', ...options] },
-      languageOptions: {
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-        parserOptions: { ecmaFeatures: { jsx: true } },
+  const rules: LinterType.RulesRecord = { 't/r': ['error', ...options] };
+  let linter: LinterType;
+  let config: LinterType.Config | LinterType.Config[];
+  if (ESLINT_MAJOR === 8) {
+    // eslintrc, the way ESLint 8.57 users configure it
+    linter = new eslint.Linter({ configType: 'eslintrc' } as never);
+    Reflect.apply(Reflect.get(linter, 'defineRule'), linter, ['t/r', spyRule]);
+    config = {
+      rules,
+      parserOptions: { ecmaVersion: 'latest', sourceType: 'module', ecmaFeatures: { jsx: true } },
+    } as never;
+  } else {
+    linter = new eslint.Linter({ configType: 'flat' });
+    config = [
+      {
+        plugins: { t: { rules: { r: spyRule } } },
+        rules,
+        languageOptions: {
+          ecmaVersion: 'latest',
+          sourceType: 'module',
+          parserOptions: { ecmaFeatures: { jsx: true } },
+        },
       },
-    },
-  ];
-  const linter = new Linter({ configType: 'flat' });
+    ];
+  }
   const messages = linter.verify(code, config);
   const fatal = messages.find((m) => m.fatal === true);
   if (fatal) throw new Error(`Parse error: ${fatal.message}\n${code}`);

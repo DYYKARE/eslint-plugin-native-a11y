@@ -26,6 +26,25 @@ jobs:
       - run: npm run test:smoke
       - run: npm run check:native-a11y
 
+  eslint-versions:
+    name: rule tests on ESLint ${{ matrix.eslint }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        eslint: [8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # unit tests and the compatibility corpus; ESLint 8 runs with eslintrc (see tests/helpers/eslint.ts)
+      - run: npm test
+        env:
+          ESLINT_MAJOR: ${{ matrix.eslint }}
+
   integration:
     name: native-a11y on real React Native
     runs-on: ubuntu-latest

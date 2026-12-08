@@ -68,7 +68,17 @@ jsxTester.run('text-input-has-label', rule, {
     {
       // Hidden on iOS only is usually a bug, so it still needs a label.
       code: '<TextInput accessibilityElementsHidden placeholder="Email" />',
-      errors: [{ messageId: 'placeholderOnly', suggestions: 1 }],
+      errors: [
+        {
+          messageId: 'placeholderOnly',
+          suggestions: [
+            {
+              messageId: 'useLabel',
+              output: '<TextInput accessibilityLabel="Email" accessibilityElementsHidden placeholder="Email" />',
+            },
+          ],
+        },
+      ],
     },
   ],
 });
