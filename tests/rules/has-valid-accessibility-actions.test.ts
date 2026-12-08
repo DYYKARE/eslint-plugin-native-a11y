@@ -23,6 +23,11 @@ jsxTester.run('has-valid-accessibility-actions: unhandled actions', rule, {
           run();
       }
     }} />`,
+    // Two switches on the event together handle both actions.
+    `<View ${actions} onAccessibilityAction={(e) => {
+      switch (e.nativeEvent.actionName) { case 'activate': open(); }
+      switch (e.nativeEvent.actionName) { case 'delete': remove(); }
+    }} />`,
     // A default case may handle anything.
     `<View ${actions} onAccessibilityAction={(e) => {
       switch (e.nativeEvent.actionName) {
@@ -54,6 +59,41 @@ jsxTester.run('has-valid-accessibility-actions: unhandled actions', rule, {
     `<View ${actions} onAccessibilityAction={makeHandler(item)} />`,
     `<View ${actions} onAccessibilityAction={(e) => handle(e.nativeEvent.actionName)} />`,
     `<View ${actions} onAccessibilityAction={(e) => { handle(e.nativeEvent.actionName); }} />`,
+    // The event goes somewhere other than the switch, so it may be handled there.
+    `<View
+      accessibilityActions={[{ name: 'activate' }, { name: 'delete', label: 'Delete' }]}
+      onAccessibilityAction={(event) => {
+        switch (event.nativeEvent.actionName) {
+          case 'activate': open(); break;
+        }
+        props.onAccessibilityAction?.(event);
+      }}
+    />`,
+    `<View ${actions} onAccessibilityAction={(event) => {
+      switch (event.nativeEvent.actionName) {
+        case 'activate': open(); break;
+      }
+      const { actionName } = event.nativeEvent;
+      if (actionName === 'delete') remove();
+    }} />`,
+    `<View ${actions} onAccessibilityAction={({ nativeEvent }) => {
+      switch (nativeEvent.actionName) { case 'activate': open(); }
+      log(nativeEvent);
+    }} />`,
+    `<View ${actions} onAccessibilityAction={function () {
+      switch (arguments[0].nativeEvent.actionName) { case 'activate': open(); }
+    }} />`,
+    `<View ${actions} onAccessibilityAction={function (event) {
+      switch (event.nativeEvent.actionName) { case 'activate': open(); }
+      forward(arguments[0]);
+    }} />`,
+    // Destructuring more than nativeEvent, or actionName itself.
+    `<View ${actions} onAccessibilityAction={({ nativeEvent: { actionName } }) => {
+      switch (actionName) { case 'activate': open(); }
+    }} />`,
+    `<View ${actions} onAccessibilityAction={({ nativeEvent, ...rest }) => {
+      switch (nativeEvent.actionName) { case 'activate': open(); }
+    }} />`,
     // A switch on something else.
     `<View ${actions} onAccessibilityAction={(e) => {
       switch (mode) { case 'edit': save(); }
@@ -97,6 +137,18 @@ jsxTester.run('has-valid-accessibility-actions: unhandled actions', rule, {
         { messageId: 'unhandledAction', data: { name: 'increment' } },
         { messageId: 'unhandledAction', data: { name: 'decrement' } },
       ],
+    },
+    {
+      // A renamed destructured nativeEvent, and a nested switch.
+      code: `<View
+        accessibilityActions={[{ name: 'activate' }, { name: 'escape' }]}
+        onAccessibilityAction={({ nativeEvent: e }) => {
+          if (enabled) {
+            switch (e.actionName) { case 'activate': open(); }
+          }
+        }}
+      />`,
+      errors: [{ messageId: 'unhandledAction', data: { name: 'escape' } }],
     },
     {
       // Known actions are still checked next to ones it can't name.

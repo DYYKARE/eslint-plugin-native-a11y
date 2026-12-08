@@ -62,7 +62,7 @@ Correct:
 />
 ```
 
-The unhandled-action check only reads what it can be sure of. It stays quiet when the handler is a variable or a call, when the `switch` has a `default`, when a `case` is not a string, when `actionName` is read anywhere outside the `switch` (an `if`, a callback), and for actions whose name it can't see.
+The unhandled-action check only reads what it can be sure of. It stays quiet when the handler is a variable or a call, when the `switch` has a `default`, when a `case` is not a string, when the event goes anywhere but the `switch` (passed on, destructured, read in an `if`, or read through `arguments`), and for actions whose name it can't see.
 
 ## Options
 
