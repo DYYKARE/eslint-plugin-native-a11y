@@ -15,6 +15,7 @@ Comment `/assign` first; PRs for issues assigned to someone else, or opened with
 ```sh
 npm install
 npm test            # unit tests and the compatibility corpus
+ESLINT_MAJOR=8 npm test  # the same on ESLint 8.57 (eslintrc); also 9. CI runs both
 npm run typecheck
 npm run test:smoke  # builds, then lints a fixture in ESLint 8, 9, 10 and Oxlint
 ```
