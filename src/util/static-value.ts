@@ -31,7 +31,7 @@ export function attributeValue(attribute: JSX.JSXAttribute): StaticValue {
   return expression === undefined ? known(true) : staticValue(expression);
 }
 
-const TS_WRAPPERS = new Set([
+export const TS_WRAPPERS: ReadonlySet<string> = new Set([
   'TSAsExpression',
   'TSSatisfiesExpression',
   'TSNonNullExpression',
