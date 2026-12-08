@@ -48,7 +48,7 @@ Rules for [`native-a11y`](packages/native-a11y) check the rendered tree instead 
 2. Add it to `packages/native-a11y/src/rules/index.ts`.
 3. Add `packages/native-a11y/tests/rules/<rule-name>.test.ts` with `testRule(...)`. The fixtures in `tests/helpers.ts` (`pressable`, `text`, `textInput`, `image`) are shaped like what React Native renders.
 4. Add `packages/native-a11y/docs/rules/<rule-name>.md` and a row in its README.
-5. Run `npm run check:native-a11y`. If the rule depends on how a real component renders, add a case to `packages/native-a11y/integration/tests/real-components.test.js` and run `npm run test:integration` (it installs React Native there the first time: `npm ci --prefix packages/native-a11y/integration`).
+5. Run `npm run check:native-a11y`. If the rule depends on how a real component renders, add a case to `packages/native-a11y/integration/tests/real-components.test.js` and run `npm run test:integration` (it installs React Native there the first time: `npm ci --prefix packages/native-a11y/integration`). CI also runs those tests on Expo SDK 54 (React Native 0.81, React 19.1) from `packages/native-a11y/integration-expo54`; to try that locally, `npm ci --prefix packages/native-a11y/integration-expo54` once, then `npm run test:integration:expo54`.
 
 ## Report a false positive
 

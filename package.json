@@ -54,7 +54,8 @@
     "lint:package": "npm run build && publint && attw --pack .",
     "prepublishOnly": "npm run check",
     "check:native-a11y": "npm run check -w native-a11y",
-    "test:integration": "npm run build -w native-a11y && npm test --prefix packages/native-a11y/integration"
+    "test:integration": "npm run build -w native-a11y && npm test --prefix packages/native-a11y/integration",
+    "test:integration:expo54": "npm run build -w native-a11y && npm test --prefix packages/native-a11y/integration-expo54"
   },
   "peerDependencies": {
     "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0"

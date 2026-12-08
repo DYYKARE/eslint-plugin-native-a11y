@@ -2,6 +2,8 @@
  * Renders real React Native 0.88 components and checks what native-a11y sees, under
  * both renderers people use: RNTL 14 (test-renderer, host elements only) and
  * react-test-renderer (RNTL 13, or used directly).
+ *
+ * ../integration-expo54 runs this same file on Expo SDK 54 (React Native 0.81, React 19.1).
  */
 import React from 'react';
 import { Button, Image, Pressable, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
