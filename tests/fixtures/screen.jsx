@@ -1,4 +1,4 @@
-import { Image, Pressable, Switch, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
 export function Screen({ close, save, ids }) {
   return (
@@ -43,6 +43,8 @@ export function Screen({ close, save, ids }) {
       />
       <Switch value={true} />
       <Slider x={0} />
+      <Pressable style={styles.close} onPress={close} accessibilityRole="button" accessibilityLabel="Close" />
+      <Chip styles={styles} onPress={close} />
     </View>
   );
 }
@@ -50,3 +52,9 @@ export function Screen({ close, save, ids }) {
 function Slider({ x }) {
   return <View style={{ left: x }} />;
 }
+
+function Chip({ styles, onPress }) {
+  return <Pressable style={styles.close} onPress={onPress} accessibilityRole="button" accessibilityLabel="Remove" />;
+}
+
+const styles = StyleSheet.create({ close: { width: 16, height: 48 } });

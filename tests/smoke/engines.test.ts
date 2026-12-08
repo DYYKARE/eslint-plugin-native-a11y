@@ -99,6 +99,8 @@ describe('the built plugin gives the same results in every engine', () => {
     expect(eslint10.length).toBeGreaterThan(10);
     // The unhandled-actions check uses scope analysis, so make sure every engine runs it.
     expect(eslint10.filter((p) => p.endsWith(' has-valid-accessibility-actions'))).toHaveLength(1);
+    // touch-target-size finds the StyleSheet through scope analysis and must skip the shadowed `styles`.
+    expect(eslint10.filter((p) => p.endsWith(' touch-target-size'))).toHaveLength(1);
     expect(sorted(await eslintFlat('eslint-v9'))).toEqual(eslint10);
     expect(sorted(await eslint8Legacy())).toEqual(eslint10);
     expect(sorted(oxlint())).toEqual(eslint10);
