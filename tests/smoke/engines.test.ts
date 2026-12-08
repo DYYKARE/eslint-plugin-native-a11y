@@ -97,6 +97,8 @@ describe('the built plugin gives the same results in every engine', () => {
   it('ESLint 10, 9, 8 (eslintrc) and Oxlint agree', async () => {
     const eslint10 = sorted(await eslintFlat('eslint'));
     expect(eslint10.length).toBeGreaterThan(10);
+    // The unhandled-actions check uses scope analysis, so make sure every engine runs it.
+    expect(eslint10.filter((p) => p.endsWith(' has-valid-accessibility-actions'))).toHaveLength(1);
     expect(sorted(await eslintFlat('eslint-v9'))).toEqual(eslint10);
     expect(sorted(await eslint8Legacy())).toEqual(eslint10);
     expect(sorted(oxlint())).toEqual(eslint10);
