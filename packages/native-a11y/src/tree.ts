@@ -10,7 +10,8 @@
  * - `toJSON()` output (an element, an array of elements, or null)
  *
  * Component nodes (a function or object `type`) are walked through; only their names
- * are kept, for readable error paths.
+ * are kept, for readable error paths. test-renderer (RNTL 14) keeps host elements only,
+ * so there the names come from each element's `unstable_fiber`, when it has one.
  */
 
 export interface HostElement {
@@ -59,6 +60,40 @@ function componentName(type: unknown): string | undefined {
   return undefined;
 }
 
+/**
+ * Names of the components between a host element and its nearest host ancestor, outermost
+ * first, read from test-renderer's `unstable_fiber` by walking `return` up to the next
+ * host (string type) fiber. That's an unstable React internal, so anything unexpected
+ * gives `undefined` and the path keeps host elements only.
+ */
+function isComponentType(type: unknown): boolean {
+  return typeof type === 'function' || (isRecord(type) && ('type' in type || 'render' in type));
+}
+
+function fiberComponents(node: Record<string, unknown>): readonly string[] | undefined {
+  try {
+    if (!('unstable_fiber' in node)) return undefined;
+    const fiber: unknown = Reflect.get(node, 'unstable_fiber');
+    if (!isRecord(fiber)) return undefined;
+    const names: string[] = [];
+    let current: unknown = fiber.return;
+    for (let steps = 0; isRecord(current) && steps < 1000; steps += 1) {
+      if (typeof current.type === 'string') break;
+      // Components only: functions and classes, and memo/forwardRef objects (which carry
+      // `type` or `render`). Context providers and consumers are objects with a
+      // displayName too, but react-test-renderer never lists them, so skip them.
+      if (isComponentType(current.type) || isComponentType(current.elementType)) {
+        const name = componentName(current.type) ?? componentName(current.elementType);
+        if (name !== undefined) names.unshift(name);
+      }
+      current = current.return;
+    }
+    return names;
+  } catch {
+    return undefined;
+  }
+}
+
 function childrenOf(node: Record<string, unknown>): readonly unknown[] {
   const children: unknown = node.children;
   if (Array.isArray(children)) return children;
@@ -93,7 +128,9 @@ function appendChildren(
         props: propsOf(node),
         children: [],
         parent,
-        components,
+        // react-test-renderer passes component nodes, so `components` is already filled;
+        // test-renderer has none, so ask its fiber.
+        components: components.length > 0 ? components : (fiberComponents(node) ?? components),
       };
       parent.children.push(element);
       appendChildren(element, childrenOf(node), []);
@@ -200,7 +237,10 @@ export function describePath(element: HostElement): string {
     const { testID, nativeID } = current.props;
     const id = typeof testID === 'string' ? `[testID="${testID}"]` : typeof nativeID === 'string' ? `[nativeID="${nativeID}"]` : '';
     parts.unshift(`${current.type}${id}`);
-    const nearestComponent = current.components[current.components.length - 1];
+    // React Native's own `View` / `Text` components render a host of the same name;
+    // repeating it says nothing, so show the nearest component with another name.
+    const type = current.type;
+    const nearestComponent = [...current.components].reverse().find((name) => name !== type);
     if (nearestComponent !== undefined) parts.unshift(nearestComponent);
     current = current.parent;
   }

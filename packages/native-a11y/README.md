@@ -114,7 +114,7 @@ All rules are on by default.
 
 ## How it decides
 
-- **The tree:** it reads React Native's host views (`View`, `Text`, `TextInput`, `Image`…), the way iOS and Android see them. Your components are walked through, and their names appear in the "At:" path.
+- **The tree:** it reads React Native's host views (`View`, `Text`, `TextInput`, `Image`…), the way iOS and Android see them. Your components are walked through, and their names appear in the "At:" path. Under RNTL 14, whose test-renderer keeps host views only, the names are read from each element's `unstable_fiber` (a React internal); if that ever stops working, paths fall back to host views only.
 - **Pressable** means a host view with React Native's press handlers (what `Pressable`, the `Touchable*` components and pressable `Text` render), or one with an interactive role. `accessible={false}` opts out.
 - **Hidden** subtrees are skipped: `aria-hidden`, `accessibilityElementsHidden`, `importantForAccessibility="no-hide-descendants"`, `display: 'none'`.
 - **Names** are worked out the way VoiceOver and TalkBack do: `aria-labelledby` / `accessibilityLabelledBy` (by `nativeID`), then `aria-label` / `accessibilityLabel`, then the text and labelled images inside.

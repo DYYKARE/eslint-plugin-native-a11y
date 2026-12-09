@@ -68,7 +68,26 @@ const cases = [
   ],
 ];
 
+function ListingCard() {
+  return (
+    <Pressable onPress={noop}>
+      <View testID="card"><Text>Goat, 2 years</Text></View>
+    </Pressable>
+  );
+}
+const MemoCard = React.memo(ListingCard);
+function ListingScreen() {
+  return <View><MemoCard /></View>;
+}
+
 describe.each(Object.entries(renderers))('%s', (_name, renderTree) => {
+  test('error paths name your components', async () => {
+    const root = await renderTree(<ListingScreen />);
+    const [violation] = checkAccessibility(root);
+    expect(violation.rule).toBe('pressable-has-role');
+    expect(violation.path).toBe('ListingScreen > View > Pressable > View');
+  });
+
   test.each(cases)('%s', async (_title, element, expected) => {
     const root = await renderTree(element);
     expect(checkAccessibility(root).map((v) => v.rule)).toEqual(expected);
