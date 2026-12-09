@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkAccessibility } from '../src/check';
 import { describePath, flattenStyle, readTree, visibleElements } from '../src/tree';
-import { component, h, pressable, text } from './helpers';
+import { component, h, pressable, text, type Node } from './helpers';
 
 describe('readTree', () => {
   it('unwraps a renderer or screen object (`.root`)', () => {
@@ -28,6 +28,62 @@ describe('readTree', () => {
     const close = visibleElements(root).find((e) => e.props.testID === 'close');
     expect(close?.components).toEqual(['Pressable']);
     expect(close && describePath(close)).toBe('LoginScreen > View > Pressable > View[testID="close"]');
+  });
+
+  describe("test-renderer's unstable_fiber (RNTL 14 keeps host elements only)", () => {
+    // A host node the way test-renderer gives it: no component nodes, only a fiber
+    // whose `return` chain runs through the components up to the next host fiber.
+    type Fiber = { type: unknown; elementType?: unknown; return: Fiber | null };
+    const fiberChain = (...types: unknown[]): Fiber => {
+      let parent: Fiber | null = null;
+      for (const type of types) parent = { type, return: parent };
+      return { type: 'host', return: parent };
+    };
+    const named = (name: string): (() => null) => Object.defineProperty(() => null, 'name', { value: name });
+    const hostWithFiber = (type: string, props: Record<string, unknown>, fiber: () => unknown, ...children: Node[]): Node =>
+      Object.defineProperty({ type, props, children }, 'unstable_fiber', { get: fiber, enumerable: true });
+
+    it('recovers component names, stopping at the nearest host fiber', () => {
+      const card = hostWithFiber(
+        'View',
+        { testID: 'card' },
+        // outermost first: a host above, then ListingCard, memo(Inner), forwardRef(Pressable), RN's View
+        () => fiberChain('RCTView', named('ListingCard'), { $$typeof: 'memo', type: named('Inner') },
+          { render: named('Pressable') }, named('View')),
+      );
+      const screenFiber = () => fiberChain(named('ListingScreen'), named('View'));
+      const root = readTree({ type: '', props: {}, children: [hostWithFiber('View', {}, screenFiber, card)] });
+      const found = visibleElements(root).find((e) => e.props.testID === 'card');
+      expect(found?.components).toEqual(['ListingCard', 'Inner', 'Pressable', 'View']);
+      expect(found && describePath(found)).toBe('ListingScreen > View > Pressable > View[testID="card"]');
+    });
+
+    it('falls back to host-only paths when the fiber is missing or throws', () => {
+      const missing = hostWithFiber('View', { testID: 'a' }, () => null);
+      const throwing = hostWithFiber('View', { testID: 'b' }, () => {
+        throw new Error('internal changed');
+      });
+      const odd = hostWithFiber('View', { testID: 'c' }, () => ({ type: 'host', return: 'not a fiber' }));
+      const elements = visibleElements(readTree({ type: '', props: {}, children: [missing, throwing, odd] }));
+      expect(elements.map((e) => [e.components, describePath(e)])).toEqual([
+        [[], 'View[testID="a"]'],
+        [[], 'View[testID="b"]'],
+        [[], 'View[testID="c"]'],
+      ]);
+    });
+
+    it('prefers component nodes when the renderer has them (react-test-renderer)', () => {
+      const host = hostWithFiber('View', { testID: 'x' }, () => fiberChain(named('FromFiber')));
+      const root = readTree(component('FromTree', host));
+      expect(visibleElements(root)[0]?.components).toEqual(['FromTree']);
+    });
+  });
+
+  it("skips React Native's own same-name wrapper in paths", () => {
+    const root = readTree(component('Settings', component('View', h('View', {}, component('Text', h('Text', {}, 'Hi'))))));
+    const [view, label] = visibleElements(root);
+    expect(view && describePath(view)).toBe('Settings > View');
+    expect(label && describePath(label)).toBe('Settings > View > Text');
   });
 
   it("reads test-renderer's container (type '') as a pass-through", () => {
