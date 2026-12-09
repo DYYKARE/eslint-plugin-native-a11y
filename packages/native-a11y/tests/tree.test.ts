@@ -58,6 +58,17 @@ describe('readTree', () => {
       expect(found && describePath(found)).toBe('ListingScreen > View > Pressable > View[testID="card"]');
     });
 
+    it('skips context providers and consumers in the fiber chain', () => {
+      // React Native's Text renders <TextAncestorContext value={true}> right above its host,
+      // and a dev build sets the context's displayName.
+      const context = { $$typeof: 'react.context', displayName: 'TextAncestorContext', _currentValue: false };
+      const consumer = { $$typeof: 'react.consumer', _context: context, displayName: 'ThemeConsumer' };
+      const label = hostWithFiber('Text', {}, () => fiberChain('RCTView', named('Greeting'), named('Text'), consumer, context));
+      const found = visibleElements(readTree({ type: '', props: {}, children: [label] }))[0];
+      expect(found?.components).toEqual(['Greeting', 'Text']);
+      expect(found && describePath(found)).toBe('Greeting > Text');
+    });
+
     it('falls back to host-only paths when the fiber is missing or throws', () => {
       const missing = hostWithFiber('View', { testID: 'a' }, () => null);
       const throwing = hostWithFiber('View', { testID: 'b' }, () => {

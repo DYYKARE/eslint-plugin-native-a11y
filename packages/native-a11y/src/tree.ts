@@ -66,6 +66,10 @@ function componentName(type: unknown): string | undefined {
  * host (string type) fiber. That's an unstable React internal, so anything unexpected
  * gives `undefined` and the path keeps host elements only.
  */
+function isComponentType(type: unknown): boolean {
+  return typeof type === 'function' || (isRecord(type) && ('type' in type || 'render' in type));
+}
+
 function fiberComponents(node: Record<string, unknown>): readonly string[] | undefined {
   try {
     if (!('unstable_fiber' in node)) return undefined;
@@ -75,8 +79,13 @@ function fiberComponents(node: Record<string, unknown>): readonly string[] | und
     let current: unknown = fiber.return;
     for (let steps = 0; isRecord(current) && steps < 1000; steps += 1) {
       if (typeof current.type === 'string') break;
-      const name = componentName(current.type) ?? componentName(current.elementType);
-      if (name !== undefined) names.unshift(name);
+      // Components only: functions and classes, and memo/forwardRef objects (which carry
+      // `type` or `render`). Context providers and consumers are objects with a
+      // displayName too, but react-test-renderer never lists them, so skip them.
+      if (isComponentType(current.type) || isComponentType(current.elementType)) {
+        const name = componentName(current.type) ?? componentName(current.elementType);
+        if (name !== undefined) names.unshift(name);
+      }
       current = current.return;
     }
     return names;
