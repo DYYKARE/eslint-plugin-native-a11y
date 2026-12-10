@@ -1,7 +1,8 @@
 name: Assign
 
 # Comment `/assign` on an open issue labelled `good first issue` or `help wanted` to
-# take it, and `/unassign` to give it back. Other issues are left to a maintainer.
+# take it, and `/unassign` to give it back. The command starts a line of its own, so it can
+# follow a sentence. Other issues are left to a maintainer.
 on:
   issue_comment:
     types: [created]
@@ -18,7 +19,7 @@ jobs:
       !github.event.issue.pull_request &&
       github.event.issue.state == 'open' &&
       github.event.comment.user.type != 'Bot' &&
-      (startsWith(github.event.comment.body, '/assign') || startsWith(github.event.comment.body, '/unassign'))
+      (contains(github.event.comment.body, '/assign') || contains(github.event.comment.body, '/unassign'))
     runs-on: ubuntu-latest
     permissions:
       issues: write
@@ -32,8 +33,13 @@ jobs:
 
             // The comment body is read here, never pasted into the workflow, so it can't inject anything.
             const { issue, comment } = context.payload;
-            const command = comment.body.trim().split(/\s+/)[0].toLowerCase();
-            if (command !== '/assign' && command !== '/unassign') return;
+            // The first line that starts with /assign or /unassign. Prose that only mentions
+            // one ("the /assign bot") doesn't count.
+            const command = comment.body
+              .split(/\r?\n/)
+              .map((line) => line.trim().split(/\s+/)[0].toLowerCase())
+              .find((word) => word === '/assign' || word === '/unassign');
+            if (command === undefined) return;
 
             if (!issue.labels.some((label) => CLAIMABLE.includes(label.name))) {
               core.info(`#${issue.number} has no good first issue or help wanted label: left to a maintainer.`);
