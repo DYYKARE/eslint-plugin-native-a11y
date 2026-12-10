@@ -28,32 +28,59 @@ export interface JsxRuleListener {
   readonly 'Program:exit'?: () => void;
 }
 
-export interface RuleDefinition {
+interface RuleDefinitionBase {
   readonly meta: Rule.RuleMetaData;
-  /**
-   * Oxlint's `createOnce`: called once, not once per file. `context` stays the same object,
-   * and its file-specific parts (options, settings, sourceCode, filename) are only
-   * available inside `before` and the visitors.
-   */
-  readonly createOnce: (context: Rule.RuleContext) => JsxRuleListener;
 }
+
+/**
+ * A rule built with Oxlint's `createOnce` (preferred): called once, not once per file.
+ * `context` stays the same object, and its file-specific parts (options, settings,
+ * sourceCode, filename) are only available inside `before` and the visitors.
+ */
+export interface CreateOnceRuleDefinition extends RuleDefinitionBase {
+  readonly createOnce: (context: Rule.RuleContext) => JsxRuleListener;
+  readonly create?: never;
+}
+
+/**
+ * A rule built with ESLint's `create`, called once per file. It is passed through
+ * unchanged, and Oxlint runs it the same way. Prefer `createOnce` for new rules.
+ */
+export interface CreateRuleDefinition extends RuleDefinitionBase {
+  readonly create: (context: Rule.RuleContext) => JsxRuleListener;
+  readonly createOnce?: never;
+}
+
+export type RuleDefinition = CreateOnceRuleDefinition | CreateRuleDefinition;
 
 /**
  * Builds a rule module and points its docs URL at docs/rules/<name>.md.
  *
- * The rule has Oxlint's `createOnce`, which Oxlint uses, and `eslintCompatPlugin` adds the
+ * A `createOnce` rule keeps it, which Oxlint uses, and `eslintCompatPlugin` adds the
  * `create` that ESLint calls for each file. It runs `before` and returns the same visitors.
+ * A `create` rule is returned as it is.
  */
 export function createRule(name: string, definition: RuleDefinition): Rule.RuleModule {
+  const meta = {
+    ...definition.meta,
+    docs: { ...definition.meta.docs, url: ruleDocsUrl(name) },
+  };
+  // ESLint's listener type has no JSX keys. ESLint and Oxlint call these visitors
+  // with JSX nodes at runtime, so the listener is widened here, in one place.
+  if (definition.createOnce === undefined) {
+    const { create } = definition;
+    return {
+      meta,
+      create(context: Rule.RuleContext): Rule.RuleListener {
+        return create(context) as Rule.RuleListener;
+      },
+    };
+  }
+  const { createOnce } = definition;
   const rule = {
-    meta: {
-      ...definition.meta,
-      docs: { ...definition.meta.docs, url: ruleDocsUrl(name) },
-    },
+    meta,
     createOnce(context: Rule.RuleContext): Rule.RuleListener {
-      // ESLint's listener type has no JSX keys. ESLint and Oxlint call these visitors
-      // with JSX nodes at runtime, so the listener is widened here, in one place.
-      return definition.createOnce(context) as Rule.RuleListener;
+      return createOnce(context) as Rule.RuleListener;
     },
   };
   // Adds `create` to `rule` in place. Each rule is converted on its own, so a rule
